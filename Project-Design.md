@@ -7,3 +7,7 @@ The core of this project is the domain scan system, that is responsible for chec
 ![Scan Diagram](http://dnsshelter.s3-website-sa-east-1.amazonaws.com/img/scan-diagram.png)
 
 The scan system was decomposed in different components to have one component for each I/O operation type. Each component runs in an different go routine and can work concurrently. The data shared between the go routine (that are domain objects) is passed using channels in a producer/consumer schema, so we don't need to lock any structure. All channels have buffers, so each part can queue many domains before it gets blocked waiting for the other component to consume the data.
+
+## Injector
+
+Responsable for retrieving the data from the database, it uses the strategy of retrieving the domain as soon as it is selected by the database. In this component that the domain will need to pass in an number of conditions to determinate if it is going to be scanned.
