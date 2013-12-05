@@ -10,7 +10,7 @@ The scan system was decomposed in different components to have one component for
 
 ### Injector
 
-Responsable for retrieving the data from the database, it uses the strategy of retrieving the domain as soon as it is selected by the database. In this component the domain will need to pass in a number of conditions to determinate if it is going to be scanned or not. The main objectivity for creating this component is avoid loosing time during the database I/O.
+Responsable for retrieving the data from the database, it uses the strategy of retrieving the domain as soon as it is selected by the database. In this component the domain will need to pass in a number of conditions to determinate if it is going to be scanned or not. The main objectivity for creating this component is avoid loosing time during the database I/O. When the injector finish loading domains, it sends a signal for the querier dispatcher that it can stop working.
 
 ### Querier Dispatcher
 
@@ -18,7 +18,7 @@ The dispatcher querier component receive the domains from the injector and send 
 
 ### Querier
 
-Querier will retrieve each domain sent by the dispatcher and will perform a network DNS query. For domains with DS records it will also do another DNS query to retrieve the DNSSEC keys. The response of each query will pass into nameserver and DS policies that are going to decide the status of each nameserver and DS record. After the new state is applied the domain object is sent to the collector component.
+Querier will retrieve each domain sent by the dispatcher and will perform a network DNS query. For domains with DS records it will also do another DNS query to retrieve the DNSSEC keys. The response of each query will pass into nameserver and DS policies that are going to decide the status of each nameserver and DS record. After the new state is applied the domain object is sent to the collector component. The querier dispatcher component is the responsible for signalizing for the queriers components that we are finished.
 
 ### Collector
 
