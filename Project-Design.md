@@ -10,4 +10,8 @@ The scan system was decomposed in different components to have one component for
 
 ## Injector
 
-Responsable for retrieving the data from the database, it uses the strategy of retrieving the domain as soon as it is selected by the database. In this component that the domain will need to pass in an number of conditions to determinate if it is going to be scanned.
+Responsable for retrieving the data from the database, it uses the strategy of retrieving the domain as soon as it is selected by the database. In this component the domain will need to pass in a number of conditions to determinate if it is going to be scanned or not. The main objectivity for creating this component is avoid loosing time during the database I/O.
+
+## Querier Dispatcher
+
+The dispatcher component 
