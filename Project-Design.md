@@ -1,6 +1,6 @@
 This section describes the project design, that was created with the objectivity to have great performance and easy-to-use interface. The main idea of this project is to make it easy for a registry or a provider to control your client's DNS servers, helping them to configure them correctly.
 
-# Scan
+## Scan
 
 The core of this project is the domain scan system, that is responsible for checking the DNS and DNSSEC configuration of each domain registered in the Shelter's database. Each time that the scan job is started, an algorithm select the domains to be checked, giving priority for the domains that already had problems in the last check.
 
@@ -8,10 +8,18 @@ The core of this project is the domain scan system, that is responsible for chec
 
 The scan system was decomposed in different components to have one component for each I/O operation type. Each component runs in an different go routine and can work concurrently. The data shared between the go routine (that are domain objects) is passed using channels in a producer/consumer schema, so we don't need to lock any structure. All channels have buffers, so each part can queue many domains before it gets blocked waiting for the other component to consume the data.
 
-## Injector
+### Injector
 
 Responsable for retrieving the data from the database, it uses the strategy of retrieving the domain as soon as it is selected by the database. In this component the domain will need to pass in a number of conditions to determinate if it is going to be scanned or not. The main objectivity for creating this component is avoid loosing time during the database I/O.
 
-## Querier Dispatcher
+### Querier Dispatcher
 
-The dispatcher component 
+The dispatcher querier component receive the domains from the injector and send to each pre-created querier in a round robin schema. The dispatcher is also responsible for waiting for all queriers to finish and send the signal for the collector that there's no more data.
+
+### Querier
+
+Querier will retrieve each domain sent by the dispatcher and will perform a network DNS query. For domains with DS records it will also do another DNS query to retrieve the DNSSEC keys. The response of each query will pass into nameserver and DS policies that are going to decide the status of each nameserver and DS record. After the new state is applied the domain object is sent to the collector component.
+
+### Collector
+
+The objectivity of the collector component is to store a specific number of domains sent by the querier component, and than save all then at once in the database. With that we minimize the database I/O.
