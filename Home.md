@@ -5,6 +5,6 @@ This project started as an idea in LACTLD 2013, leaded by Hugo Salgado (NIC.CL) 
 
 ***
 
-**Sections**
+## Sections
 
 [Design](https://github.com/rafaeljusto/shelter/wiki/Project-Design)
