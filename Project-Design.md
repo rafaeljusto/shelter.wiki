@@ -10,7 +10,12 @@ The scan system was decomposed in different components to have one component for
 
 ### Injector
 
-Responsable for retrieving the data from the database, it uses the strategy of retrieving the domain as soon as it is selected by the database. In this component the domain will need to pass in a number of conditions to determinate if it is going to be scanned or not. The main objectivity for creating this component is avoid loosing time during the database I/O. When the injector finish loading domains, it sends a signal for the querier dispatcher that it can stop working.
+Responsable for retrieving the data from the database, it uses the strategy of retrieving the domain as soon as it is selected by the database. The main objectivity for creating this component is avoid loosing time during the database I/O. The following rules are going to be applied to each domain to decide if it is going to be checked or not:
+
+* The longer the last check occurred, better are the chances to select the domain for the scan
+* If the signatures are X days from the expiration date
+
+When the injector finish loading domains, it sends a signal for the querier dispatcher that it can stop working.
 
 ### Querier Dispatcher
 
