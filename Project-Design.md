@@ -23,7 +23,9 @@ The dispatcher querier component receive the domains from the injector and send 
 
 ### Querier
 
-Querier will retrieve each domain sent by the dispatcher and will perform a network DNS query. For domains with DS records it will also do another DNS query to retrieve the DNSSEC keys. The response of each query will pass into nameserver and DS policies that are going to decide the status of each nameserver and DS record. Bellow you will find all the policies that are going to be applied:
+Querier will retrieve each domain sent by the dispatcher and will perform a network DNS query. For domains with DS records it will also do another DNS query to retrieve the DNSSEC keys. If the system detects that the host that we are sending the request is receiving to many requests per second from our system, the request is postponed. Also, when we receive timeout answer from a authoritative nameserver, we retry the request a number of times before really setting the nameserver status as not responding.
+
+The response of each query will pass into nameserver and DS policies that are going to decide the status of each nameserver and DS record. Bellow you will find all the policies that are going to be applied:
 
 * Check if the response was successful
 * Check if the server has authority for the domain
