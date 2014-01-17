@@ -2,7 +2,7 @@ The REST API allows creating, updating and deleting a domain from the Shelter sy
 
 # /domain/{FQDN}
 
-## Create domain
+## Create domain (PUT)
 
 Example:
 ```http
@@ -42,12 +42,41 @@ Date: Fri, 17 Jan 2013 15:11:31 BRT
 }
 ```
 
-## Update domain
+## Update domain (PUT)
 
-## Retrieve domain
+```http
+PUT /domain/example.com.br. HTTP/1.1
+Accept: application/shelter+json
+Accept-Language: en-us
+Accept-Charset: utf-8
+Authorization: shelter 1:cspy6iPdwquB6oXyOIcTnnUUsMI=
+Content-Type: application/shelter+json
+Content-Length: 228
+Content-MD5: o4mIOlUqW55OlHSwnyl9hg==
+Date: Fri, 17 Jan 2013 15:49:34 BRT
+```
 
-## Remove domain
+```json
+{
+  "nameservers": [
+    {
+      "host": "ns3.example.com.br.",
+      "ipv4": "192.0.2.3",
+      "ipv6": "fc00::3"
+    },
+    {
+      "host": "ns4.example.com.br.",
+      "ipv4": "192.0.2.4",
+      "ipv6": "fc00::4"
+    },
+  ]
+}
+```
+
+## Retrieve domain (GET)
+
+## Remove domain (DELETE)
 
 # /domains
 
-## Retrieve domain
+## Retrieve domain (GET)
