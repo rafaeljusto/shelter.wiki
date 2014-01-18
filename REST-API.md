@@ -1,3 +1,5 @@
+Welcome to the Shelter REST API. With this API you can create your own applications to integrate with Shelter system.
+
 The REST API allows creating, updating and deleting a domain from the Shelter system. Bellow you will find the supported URIs.
 
 # /domain/{FQDN}
