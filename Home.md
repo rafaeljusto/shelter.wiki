@@ -7,4 +7,5 @@ This project started as an idea in LACTLD 2013, leaded by Hugo Salgado (NIC.CL) 
 
 ## Sections
 
-[Design](https://github.com/rafaeljusto/shelter/wiki/Project-Design)
+1. [Design](https://github.com/rafaeljusto/shelter/wiki/Project-Design)
+2. [REST API](https://github.com/rafaeljusto/shelter/wiki/REST-API)
