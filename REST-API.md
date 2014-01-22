@@ -1,8 +1,121 @@
-Welcome to the Shelter REST API. With this API you can create your own applications to integrate with Shelter system. The objective is to make it easier for registries to verify your clients' domains configurations. The REST server should be inside the registry infrastructure because it will only receive commands from the registry's servers. For that reason you will need to define in the REST configuration the ACL addresses that are authorize to interact with the REST API.
+Welcome to the Shelter REST API. With this API you can create your own applications to integrate with Shelter system sending and checking domain objects. The objective is to make it easier for registries to verify your clients' domains configurations, once the client registry a domain, you can send it to the Shelter system, that will monitor the domain and alert about any problem.
 
-For the objects we adopted a simple data format to represent the data for now that is [JSON](http://json.org/), but in the future we will probably support XML as well. As a RESTful service the objects should be linked to each other, but for now we don't send protocol templates for automatically REST's client configuration.
+As the domain data of a registry is an important information, the REST server should be inside the registry infrastructure. The idea is that the Shelter system will receive requests only from the registry's front-end or back-end servers. For that reason you will need to define in the REST configuration the ACL addresses that are authorized to interact with the REST API.
 
-There're some HTTP headers that you will need to send in every request. We will explain each one bellow.
+***
+
+Now let's talk about the main object that will be exchanged between you and the REST server, the domain object. To make it simpler we adopted [JSON](http://json.org/) format. The domain object has only the necessary information to validate the DNS and DNSSEC basic configurations, and also some contact information to send alert e-mails for the domain owners. Let's take a look on it:
+
+```json
+{
+  "nameservers": [
+    { "host": "ns1.example.com.br.", "ipv4": "192.0.2.1", "ipv6": "fc00::1" },
+    { "host": "ns2.example.com.br.", "ipv4": "192.0.2.2", "ipv6": "fc00::2" },
+    ...
+  ],
+  "dsset": [
+    { "keytag": 1234, "algorithm": 5, "digest": "abcdefghij==", "digestType": 1},
+    { "keytag": 1235, "algorithm": 8, "digest": "jihgfedcba==", "digestType": 2},
+    ...
+  ],
+  "dnskeys": [
+    { "flags": 257, "algorithm": 5, "publicKey": "AwEAAfFQjspE" },
+    { "flags": 256, "algorithm": 8, "publicKey": "AwEAAblaEaap" },
+    ...
+  ],
+  "owners": [ "contact1@email.com.br.", "contact2@email.com.br." ]
+}
+```
+
+### FQDN
+
+You are probably asking, and where do you tell the FQDN of this domain?!? Easy. This will be informed in the URI. For example, to create a domain object, the URI will be **/domain/example.com.br**, so there's no need to repeat this information inside the object body.
+
+### Nameservers
+
+You can inform how many nameservers you want, they are all going to be checked. The nameserver's host can be informed with or without an end dot in the name (the system will add one if necessary). When the nameserver's host needs [glue records](http://en.wikipedia.org/wiki/Domain_Name_System#Circular_dependencies_and_glue_records) you should also inform the ipv4 or ipv6 address. All the information are validated, and if something is wrong you will receive an HTTP Bad Request status with the error description in the body of the response. We will talk later about the error response format.
+
+### DS set
+
+The DS set is optional and you inform this only if you want that the Shelter system verify the DNSSEC configuration of the domain. You can inform how many DS records that you want, they will be all checked. The keytag value, as described on [RFC 4034 - Section 5.1.1](http://tools.ietf.org/search/rfc4034#section-5.1.1) should be the DNSKEY identification stored in the client's zone. The algorithm field can have the values described in the [Algorithm Numbers](http://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.xhtml). The digest is the hash of the DNSKEY. And the digest type can have the values also described in the [DS Digest Algorithms](http://www.iana.org/assignments/ds-rr-types/ds-rr-types.xhtml). Please alert me if there's any value from the references above that is not supported by the Shelter system.
+
+### DNSKEY
+
+To make it easier for the registry, the Shelter system can also store DS records from client's DNSKEY. You can inform how many DNSKEYs entries that you want, they will be all converted to DS entries in the domain object before stored in the Shelter system. The flags field is a group of bits that are described in the [DNSKEY Flags](http://www.iana.org/assignments/dnskey-flags/dnskey-flags.xhtml), as we are talking about DNSSEC, you should probably always use the ZONE bit, and maybe use the REVOKE and SEP bits, so the possible values that you should use are:
+
+| Number | Flags           |
+| -------|-----------------|
+| 256    | ZONE            |
+| 257    | ZONE+SEP        |
+| 768    | ZONE+Revoke     |
+| 769    | ZONE+SEP+Revoke |
+
+The algorithm field is the same as for the DS related, you can check the possible values in the [Algorithm Numbers](http://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.xhtml). And the publicKey field that is the DNSKEY content itself. The conversion to a DS record will be always used the digest type SHA-256.
+
+### Owners
+
+The last group of the domain object is only a list of e-mails that are going to be alerted everytime that we found any configuration problem in the domain. For more information of how to configure the alert messages please check the section XXXXXXX [TODO].
+
+***
+
+The Shelter system also sends back a domain object for you, but the format is slight different from the one you sent to the server. Let's take a look:
+
+```json
+{
+  "fqdn": "example.com.br.",
+  "nameservers": [
+    {
+      "host": "ns1.example.com.br.", 
+      "ipv4": "192.0.2.1", 
+      "ipv6": "fc00::1",
+      "lastStatus": "OK",
+      "lastCheckAt": "Wed, 22 Jan 2014 15:41:57 BRT",
+      "lastOKAt": "Wed, 22 Jan 2014 15:41:57 BRT"
+    },
+    {
+      "host": "ns2.example.com.br.",
+      "ipv4": "192.0.2.2",
+      "ipv6": "fc00::2",
+      "lastStatus": "NOAA",
+      "lastCheckAt": "Wed, 22 Jan 2014 15:41:57 BRT",
+      "lastOKAt": "Mon, 20 Jan 2014 10:28:08 BRT"
+    },
+    ...
+  ],
+  "dsset": [
+    {
+      "keytag": 1234, 
+      "algorithm": 5, 
+      "digest": "abcdefghij==", 
+      "digestType": 1,
+      "expiresAt": "Wed, 22 Apr 2014 12:00:00 BRT",
+      "lastStatus": "DNSERR",
+      "lastCheckAt": "Wed, 22 Jan 2014 15:41:57 BRT",
+      "lastOKAt": "Mon, 20 Jan 2014 10:28:08 BRT"
+    },
+    {
+      "keytag": 1235, 
+      "algorithm": 8, 
+      "digest": "jihgfedcba==", 
+      "digestType": 2,
+      "expiresAt": "Wed, 01 Jun 2014 12:00:00 BRT",
+      "lastStatus": "DNSERR",
+      "lastCheckAt": "Wed, 22 Jan 2014 15:41:57 BRT",
+      "lastOKAt": "Mon, 20 Jan 2014 10:28:08 BRT"
+    },
+    ...
+  ],
+  "owners": [ "contact1@email.com.br.", "contact2@email.com.br." ],
+  "links": [
+    { "types": [ "related" ], "href": "/domain/example.com.br." },
+    ...
+  ]
+}
+```
+
+***
+
+There're some HTTP headers that you will need to send on every request. We will explain each one bellow.
 
 ### Method
 
