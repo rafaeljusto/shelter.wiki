@@ -204,11 +204,11 @@ The REST API allows creating, updating and deleting a domain from the Shelter sy
 Example:
 ```http
 PUT /domain/example.com.br. HTTP/1.1
-Accept: application/shelter+json
+Accept: application/vnd.shelter+json
 Accept-Language: en-us
 Accept-Charset: utf-8
 Authorization: shelter 1:3EAo0j935bpx/2dOurDvDK2Uw5A=
-Content-Type: application/shelter+json
+Content-Type: application/vnd.shelter+json
 Content-Length: 385
 Content-MD5: +dX0qIZFJIZygghjGuwAqg==
 Date: Fri, 17 Jan 2013 15:11:31 BRT
@@ -243,11 +243,11 @@ Date: Fri, 17 Jan 2013 15:11:31 BRT
 
 ```http
 PUT /domain/example.com.br. HTTP/1.1
-Accept: application/shelter+json
+Accept: application/vnd.shelter+json
 Accept-Language: en-us
 Accept-Charset: utf-8
 Authorization: shelter 1:cspy6iPdwquB6oXyOIcTnnUUsMI=
-Content-Type: application/shelter+json
+Content-Type: application/vnd.shelter+json
 Content-Length: 228
 Content-MD5: o4mIOlUqW55OlHSwnyl9hg==
 Date: Fri, 17 Jan 2013 15:49:34 BRT
@@ -274,7 +274,7 @@ Date: Fri, 17 Jan 2013 15:49:34 BRT
 
 ```http
 GET /domain/example.com.br. HTTP/1.1
-Accept: application/shelter+json
+Accept: application/vnd.shelter+json
 Accept-Language: en-us
 Accept-Charset: utf-8
 Authorization: shelter 1:b06UT9VyQXdx2IJKmquW/27ozAc=
@@ -285,7 +285,7 @@ Date: Fri, 17 Jan 2013 15:49:34 BRT
 
 ```http
 DELETE /domain/example.com.br. HTTP/1.1
-Accept: application/shelter+json
+Accept: application/vnd.shelter+json
 Accept-Language: en-us
 Accept-Charset: utf-8
 Authorization: shelter 1:Cut0hq1TRPQOiu9QwazeOCHYKK0=
@@ -298,7 +298,7 @@ Date: Fri, 17 Jan 2013 15:49:34 BRT
 
 ```http
 GET /domains HTTP/1.1
-Accept: application/shelter+json
+Accept: application/vnd.shelter+json
 Accept-Language: en-us
 Accept-Charset: utf-8
 Authorization: shelter 1:F9FMsk3Jn0kwltAi3sgqhdG7poY=
