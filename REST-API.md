@@ -201,16 +201,18 @@ The REST API allows creating, updating and deleting a domain from the Shelter sy
 
 ## Create domain (PUT)
 
+### Request
+
 Example:
 ```http
 PUT /domain/example.com.br. HTTP/1.1
 Accept: application/vnd.shelter+json
 Accept-Language: en-us
 Accept-Charset: utf-8
-Authorization: shelter 1:3EAo0j935bpx/2dOurDvDK2Uw5A=
+Authorization: shelter 1:oxDz6gqP0waAsmHmP4Modp/zrkU=
 Content-Type: application/vnd.shelter+json
 Content-Length: 385
-Content-MD5: +dX0qIZFJIZygghjGuwAqg==
+Content-MD5: KbKz608cFomq5zbyR4pu0g==
 Date: Fri, 17 Jan 2013 15:11:31 BRT
 ```
 
@@ -226,7 +228,7 @@ Date: Fri, 17 Jan 2013 15:11:31 BRT
       "host": "ns2.example.com.br.",
       "ipv4": "192.0.2.2",
       "ipv6": "fc00::2"
-    },
+    }
   ],
   "dsset": [
     {
@@ -239,6 +241,17 @@ Date: Fri, 17 Jan 2013 15:11:31 BRT
 }
 ```
 
+### Response
+
+Example:
+```http
+HTTP/1.1 201 Created
+Accept: application/vnd.shelter+json
+Accept-Language: en-us,pt-br
+Accept-Charset: utf-8
+Date: Fri, 17 Jan 2013 15:11:32 BRT
+Etag: 1
+```
 ## Update domain (PUT)
 
 ```http
@@ -265,7 +278,7 @@ Date: Fri, 17 Jan 2013 15:49:34 BRT
       "host": "ns4.example.com.br.",
       "ipv4": "192.0.2.4",
       "ipv6": "fc00::4"
-    },
+    }
   ]
 }
 ```
