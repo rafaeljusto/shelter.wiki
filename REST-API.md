@@ -249,6 +249,9 @@ HTTP/1.1 201 Created
 Accept: application/vnd.shelter+json
 Accept-Language: en-us,pt-br
 Accept-Charset: utf-8
+Content-Type: application/vnd.shelter+json
+Content-Length: 0
+Content-Language: en-us
 Date: Fri, 17 Jan 2013 15:11:32 BRT
 Last-Modified: Fri, 17 Jan 2013 15:11:32 BRT
 Location: /domain/example.com.br.
@@ -296,6 +299,9 @@ HTTP/1.1 204 No Content
 Accept: application/vnd.shelter+json
 Accept-Language: en-us,pt-br
 Accept-Charset: utf-8
+Content-Type: application/vnd.shelter+json
+Content-Length: 0
+Content-Language: en-us
 Date: Fri, 17 Jan 2013 15:49:35 BRT
 Last-Modified: Fri, 17 Jan 2013 15:49:35 BRT
 Location: /domain/example.com.br.
@@ -312,6 +318,7 @@ GET /domain/example.com.br. HTTP/1.1
 Accept: application/vnd.shelter+json
 Accept-Language: en-us
 Accept-Charset: utf-8
+Content-Length: 0
 Authorization: shelter 1:DaE965Gj5KxHLp02v09P98wJ7Zc=
 Date: Fri, 17 Jan 2013 15:49:39 BRT
 ```
@@ -370,6 +377,7 @@ DELETE /domain/example.com.br. HTTP/1.1
 Accept: application/vnd.shelter+json
 Accept-Language: en-us
 Accept-Charset: utf-8
+Content-Length: 0
 Authorization: shelter 1:KDCmEM7psvwkQ61YBbiqi/aQySU=
 Date: Fri, 17 Jan 2013 15:52:12 BRT
 ```
@@ -382,6 +390,9 @@ HTTP/1.1 204 No Content
 Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
 Accept-Language: en-us,pt-br
+Content-Type: application/vnd.shelter+json
+Content-Length: 0
+Content-Language: en-us
 Date: Thu, 17 Jan 2013 15:52:13 UTC
 ```
 
@@ -394,6 +405,7 @@ GET /domains HTTP/1.1
 Accept: application/vnd.shelter+json
 Accept-Language: en-us
 Accept-Charset: utf-8
+Content-Length: 0
 Authorization: shelter 1:F9FMsk3Jn0kwltAi3sgqhdG7poY=
 Date: Fri, 17 Jan 2013 15:49:34 BRT
 ```
