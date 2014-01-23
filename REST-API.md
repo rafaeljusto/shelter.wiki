@@ -250,6 +250,7 @@ Accept: application/vnd.shelter+json
 Accept-Language: en-us,pt-br
 Accept-Charset: utf-8
 Date: Fri, 17 Jan 2013 15:11:32 BRT
+Location: /domain/example.com.br.
 Etag: 1
 ```
 ## Update domain (PUT)
