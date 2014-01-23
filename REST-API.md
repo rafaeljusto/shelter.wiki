@@ -69,16 +69,16 @@ The Shelter system also sends back a domain object for you, but the format is sl
       "ipv4": "192.0.2.1", 
       "ipv6": "fc00::1",
       "lastStatus": "OK",
-      "lastCheckAt": "Wed, 22 Jan 2014 15:41:57 BRT",
-      "lastOKAt": "Wed, 22 Jan 2014 15:41:57 BRT"
+      "lastCheckAt": "2014-01-22T15:41:57Z-3:00",
+      "lastOKAt": "2014-01-22T15:41:57Z-3:00"
     },
     {
       "host": "ns2.example.com.br.",
       "ipv4": "192.0.2.2",
       "ipv6": "fc00::2",
       "lastStatus": "NOAA",
-      "lastCheckAt": "Wed, 22 Jan 2014 15:41:57 BRT",
-      "lastOKAt": "Mon, 20 Jan 2014 10:28:08 BRT"
+      "lastCheckAt": "2014-01-22T15:41:57Z-3:00",
+      "lastOKAt": "2014-01-20T10:28:08Z-3:00"
     },
     ...
   ],
@@ -88,20 +88,20 @@ The Shelter system also sends back a domain object for you, but the format is sl
       "algorithm": 5, 
       "digest": "abcdefghij==", 
       "digestType": 1,
-      "expiresAt": "Wed, 22 Apr 2014 12:00:00 BRT",
+      "expiresAt": "2014-04-22T12:00:00Z-3:00",
       "lastStatus": "DNSERR",
-      "lastCheckAt": "Wed, 22 Jan 2014 15:41:57 BRT",
-      "lastOKAt": "Mon, 20 Jan 2014 10:28:08 BRT"
+      "lastCheckAt": "2014-01-22T15:41:57Z-3:00",
+      "lastOKAt": "2014-01-20T10:28:08Z-3:00"
     },
     {
       "keytag": 1235, 
       "algorithm": 8, 
       "digest": "jihgfedcba==", 
       "digestType": 2,
-      "expiresAt": "Wed, 01 Jun 2014 12:00:00 BRT",
+      "expiresAt": "2014-06-01T12:00:00Z-3:00",
       "lastStatus": "DNSERR",
-      "lastCheckAt": "Wed, 22 Jan 2014 15:41:57 BRT",
-      "lastOKAt": "Mon, 20 Jan 2014 10:28:08 BRT"
+      "lastCheckAt": "2014-01-22T15:41:57Z-3:00",
+      "lastOKAt": "2014-01-20T10:28:08Z-3:00"
     },
     ...
   ],
@@ -127,7 +127,7 @@ To avoid reply attacks and as a part of the authorization data, the Date HTTP he
 
 ### Content-type
 
-The content type defines the format of the data. For now the Shelter system only supports **application/vnd.shelter+json**. To retrieve the supported content types of the server, you can always send a request with the method HEAD and check the Accept HTTTP header on the response.
+The content type defines the format of the data. For now the Shelter system only supports **application/vnd.shelter+json**. To retrieve the supported content types of the server, you can always send a request with the method HEAD and check the Accept HTTTP header on the response. In the content type you also define the content charset as an option. For example, if your content is utf-8 the content type could be **application/vnd.shelter+json;charset=utf-8**. When there's no charset option the system will use utf-8.
 
 ### Content-Length
 
@@ -250,20 +250,24 @@ Accept: application/vnd.shelter+json
 Accept-Language: en-us,pt-br
 Accept-Charset: utf-8
 Date: Fri, 17 Jan 2013 15:11:32 BRT
+Last-Modified: Fri, 17 Jan 2013 15:11:32 BRT
 Location: /domain/example.com.br.
 Etag: 1
 ```
 ## Update domain (PUT)
 
+### Request
+
+Example:
 ```http
 PUT /domain/example.com.br. HTTP/1.1
 Accept: application/vnd.shelter+json
 Accept-Language: en-us
 Accept-Charset: utf-8
-Authorization: shelter 1:cspy6iPdwquB6oXyOIcTnnUUsMI=
+Authorization: shelter 1:ldj5wfabwWnYRxqLpJCRdKhLtzw=
 Content-Type: application/vnd.shelter+json
 Content-Length: 228
-Content-MD5: o4mIOlUqW55OlHSwnyl9hg==
+Content-MD5: ua5sEOAEHK0AyTEWUQJyCg==
 Date: Fri, 17 Jan 2013 15:49:34 BRT
 ```
 
@@ -284,26 +288,101 @@ Date: Fri, 17 Jan 2013 15:49:34 BRT
 }
 ```
 
+### Response
+
+Example:
+```http
+HTTP/1.1 204 No Content
+Accept: application/vnd.shelter+json
+Accept-Language: en-us,pt-br
+Accept-Charset: utf-8
+Date: Fri, 17 Jan 2013 15:49:35 BRT
+Last-Modified: Fri, 17 Jan 2013 15:49:35 BRT
+Location: /domain/example.com.br.
+Etag: 2
+```
+
 ## Retrieve domain (GET)
 
+### Request
+
+Example:
 ```http
 GET /domain/example.com.br. HTTP/1.1
 Accept: application/vnd.shelter+json
 Accept-Language: en-us
 Accept-Charset: utf-8
-Authorization: shelter 1:b06UT9VyQXdx2IJKmquW/27ozAc=
-Date: Fri, 17 Jan 2013 15:49:34 BRT
+Authorization: shelter 1:DaE965Gj5KxHLp02v09P98wJ7Zc=
+Date: Fri, 17 Jan 2013 15:49:39 BRT
+```
+
+### Response
+
+Example:
+```http
+HTTP/1.1 200 OK
+Accept: application/vnd.shelter+json
+Accept-Language: en-us,pt-br
+Accept-Charset: utf-8
+Content-Type: application/vnd.shelter+json
+Content-Language: en-us
+Content-Length: 416
+Content-Md5: A4S88ElNNJebHAbDJLzMUA==
+Date: Fri, 17 Jan 2013 15:49:35 BRT
+Last-Modified: Fri, 17 Jan 2013 15:49:35 BRT
+Etag: 2
+```
+
+```json
+{
+  "fqdn": "example.com.br.",
+  "nameservers": [
+    {
+      "host": "ns3.example.com.br.",
+      "ipv4": "192.0.2.3",
+      "ipv6": "fc00::3",
+      "lastStatus": "OK",
+      "lastCheckAt": "0001-01-01T00:00:00Z",
+      "lastOKAt": "0001-01-01T00:00:00Z"
+    },
+    {
+      "host": "ns4.example.com.br.",
+      "ipv4": "192.0.2.4",
+      "ipv6": "fc00::4",
+      "lastStatus": "OK",
+      "lastCheckAt": "0001-01-01T00:00:00Z",
+      "lastOKAt": "0001-01-01T00:00:00Z"
+    }
+  ],
+  "links": [
+    { "types": [ "self" ] , "href": "/domain/example.com.br." }
+  ]
+}
 ```
 
 ## Remove domain (DELETE)
 
+### Request
+
+Example:
 ```http
 DELETE /domain/example.com.br. HTTP/1.1
 Accept: application/vnd.shelter+json
 Accept-Language: en-us
 Accept-Charset: utf-8
-Authorization: shelter 1:Cut0hq1TRPQOiu9QwazeOCHYKK0=
-Date: Fri, 17 Jan 2013 15:49:34 BRT
+Authorization: shelter 1:KDCmEM7psvwkQ61YBbiqi/aQySU=
+Date: Fri, 17 Jan 2013 15:52:12 BRT
+```
+
+### Response
+
+Example:
+```http
+HTTP/1.1 204 No Content
+Accept: application/vnd.shelter+json
+Accept-Charset: utf-8
+Accept-Language: en-us,pt-br
+Date: Thu, 17 Jan 2013 15:52:13 UTC
 ```
 
 # /domains
