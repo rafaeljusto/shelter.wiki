@@ -304,7 +304,6 @@ Content-Length: 0
 Content-Language: en-us
 Date: Fri, 17 Jan 2013 15:49:35 BRT
 Last-Modified: Fri, 17 Jan 2013 15:49:35 BRT
-Location: /domain/example.com.br.
 Etag: 2
 ```
 
