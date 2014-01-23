@@ -367,6 +367,21 @@ Etag: 2
 }
 ```
 
+## Retrieve domain metadata (HEAD)
+
+### Request
+
+Example:
+```http
+HEAD /domain/example.com.br. HTTP/1.1
+Accept: application/vnd.shelter+json
+Accept-Language: en-us
+Accept-Charset: utf-8
+Content-Length: 0
+Authorization: shelter 1:DaE965Gj5KxHLp02v09P98wJ7Zc=
+Date: Fri, 17 Jan 2013 15:51:39 BRT
+```
+
 ## Remove domain (DELETE)
 
 ### Request
@@ -400,6 +415,9 @@ Date: Thu, 17 Jan 2013 15:52:13 UTC
 
 ## Retrieve domain (GET)
 
+### Request
+
+Example:
 ```http
 GET /domains HTTP/1.1
 Accept: application/vnd.shelter+json
