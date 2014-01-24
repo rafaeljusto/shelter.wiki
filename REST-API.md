@@ -461,9 +461,9 @@ Date: Fri, 17 Jan 2014 15:55:58 BRT
 
 ```json
 {
-  "page":0, 
-  "pageSize":0,
-  "numberOfPages":0,
+  "page": 1, 
+  "pageSize": 20,
+  "numberOfPages": 1,
   "numberOfItems":2,
   "domains": [
     {
@@ -516,10 +516,8 @@ Date: Fri, 17 Jan 2014 15:55:58 BRT
     }
   ],
   "links": [
-    { "types": ["first"], "href": "/domains/?pagesize=0\u0026page=1\u0026orderby=" },
-    { "types": ["last"], "href": "/domains/?pagesize=0\u0026page=0\u0026orderby=" },
-    { "types": ["next"], "href": "/domains/?pagesize=0\u0026page=1\u0026orderby=" },
-    { "types": ["prev"], "href": "/domains/?pagesize=0\u0026page=-1\u0026orderby=" }
+    { "types": ["first"], "href": "/domains/?pagesize=20&page=1&orderby=fqdn:asc" },
+    { "types": ["last"], "href": "/domains/?pagesize=20&page=1&orderby=fqdn:asc" },
   ]
 }
 ```
