@@ -207,13 +207,13 @@ Example:
 ```http
 PUT /domain/example.com.br. HTTP/1.1
 Accept: application/vnd.shelter+json
-Accept-Language: en-us
 Accept-Charset: utf-8
-Authorization: shelter 1:oxDz6gqP0waAsmHmP4Modp/zrkU=
-Content-Type: application/vnd.shelter+json
+Accept-Language: en-us
+Authorization: shelter 1:n5LW2FvNrVFBtR5/YBwsSpDkP7A=
 Content-Length: 385
 Content-MD5: KbKz608cFomq5zbyR4pu0g==
-Date: Fri, 17 Jan 2013 15:11:31 BRT
+Content-Type: application/vnd.shelter+json;charset=utf-8
+Date: Fri, 17 Jan 2014 15:11:31 BRT
 ```
 
 ```json
@@ -247,15 +247,15 @@ Example:
 ```http
 HTTP/1.1 201 Created
 Accept: application/vnd.shelter+json
-Accept-Language: en-us,pt-br
 Accept-Charset: utf-8
-Content-Type: application/vnd.shelter+json
-Content-Length: 0
+Accept-Language: en-us,pt-br
 Content-Language: en-us
-Date: Fri, 17 Jan 2013 15:11:32 BRT
-Last-Modified: Fri, 17 Jan 2013 15:11:32 BRT
-Location: /domain/example.com.br.
+Content-Length: 0
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Fri, 17 Jan 2014 15:11:31 BRT
 Etag: 1
+Last-Modified: Fri, 17 Jan 2014 15:11:31 BRT
+Location: /domain/example.com.br.
 ```
 ## Update domain (PUT)
 
@@ -265,13 +265,13 @@ Example:
 ```http
 PUT /domain/example.com.br. HTTP/1.1
 Accept: application/vnd.shelter+json
-Accept-Language: en-us
 Accept-Charset: utf-8
-Authorization: shelter 1:ldj5wfabwWnYRxqLpJCRdKhLtzw=
-Content-Type: application/vnd.shelter+json
+Accept-Language: en-us
+Authorization: shelter 1:VP7X5BMeGxrlwG9A3COdt8mMnIM=
 Content-Length: 228
 Content-MD5: ua5sEOAEHK0AyTEWUQJyCg==
-Date: Fri, 17 Jan 2013 15:49:34 BRT
+Content-Type: application/vnd.shelter+json;charset=utf-8
+Date: Fri, 17 Jan 2014 15:49:34 BRT
 ```
 
 ```json
@@ -297,14 +297,14 @@ Example:
 ```http
 HTTP/1.1 204 No Content
 Accept: application/vnd.shelter+json
-Accept-Language: en-us,pt-br
 Accept-Charset: utf-8
-Content-Type: application/vnd.shelter+json
-Content-Length: 0
+Accept-Language: en-us,pt-br
 Content-Language: en-us
-Date: Fri, 17 Jan 2013 15:49:35 BRT
-Last-Modified: Fri, 17 Jan 2013 15:49:35 BRT
+Content-Length: 0
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Fri, 17 Jan 2014 15:49:34 BRT
 Etag: 2
+Last-Modified: Fri, 17 Jan 2014 15:49:34 BRT
 ```
 
 ## Retrieve domain (GET)
@@ -315,11 +315,11 @@ Example:
 ```http
 GET /domain/example.com.br. HTTP/1.1
 Accept: application/vnd.shelter+json
-Accept-Language: en-us
 Accept-Charset: utf-8
+Accept-Language: en-us
+Authorization: shelter 1:yIV5xHyhwr6s7fb3865XFThlHuc=
 Content-Length: 0
-Authorization: shelter 1:DaE965Gj5KxHLp02v09P98wJ7Zc=
-Date: Fri, 17 Jan 2013 15:49:39 BRT
+Date: Fri, 17 Jan 2014 15:49:39 BRT
 ```
 
 ### Response
@@ -328,15 +328,15 @@ Example:
 ```http
 HTTP/1.1 200 OK
 Accept: application/vnd.shelter+json
-Accept-Language: en-us,pt-br
 Accept-Charset: utf-8
-Content-Type: application/vnd.shelter+json
+Accept-Language: en-us,pt-br
 Content-Language: en-us
 Content-Length: 416
 Content-Md5: A4S88ElNNJebHAbDJLzMUA==
-Date: Fri, 17 Jan 2013 15:49:35 BRT
-Last-Modified: Fri, 17 Jan 2013 15:49:35 BRT
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Fri, 17 Jan 2014 15:49:39 BRT
 Etag: 2
+Last-Modified: Fri, 17 Jan 2014 15:49:34 BRT
 ```
 
 ```json
@@ -374,11 +374,28 @@ Example:
 ```http
 HEAD /domain/example.com.br. HTTP/1.1
 Accept: application/vnd.shelter+json
-Accept-Language: en-us
 Accept-Charset: utf-8
+Accept-Language: en-us
+Authorization: shelter 1:SpXNqI4Er0Q1tIWqkD8hiUgFNrY=
 Content-Length: 0
-Authorization: shelter 1:DaE965Gj5KxHLp02v09P98wJ7Zc=
-Date: Fri, 17 Jan 2013 15:51:39 BRT
+Date: Fri, 17 Jan 2014 15:51:39 BRT
+```
+
+### Response
+
+Example
+```http
+HTTP/1.1 200 OK
+Accept: application/vnd.shelter+json
+Accept-Charset: utf-8
+Accept-Language: en-us,pt-br
+Content-Language: en-us
+Content-Length: 416
+Content-Md5: A4S88ElNNJebHAbDJLzMUA==
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Fri, 17 Jan 2014 15:51:39 BRT
+Etag: 2
+Last-Modified: Fri, 17 Jan 2014 15:49:34 BRT
 ```
 
 ## Remove domain (DELETE)
@@ -389,11 +406,11 @@ Example:
 ```http
 DELETE /domain/example.com.br. HTTP/1.1
 Accept: application/vnd.shelter+json
-Accept-Language: en-us
 Accept-Charset: utf-8
+Accept-Language: en-us
+Authorization: shelter 1:V81sFYX98bCi9O+DhSdkOumW1Ug=
 Content-Length: 0
-Authorization: shelter 1:KDCmEM7psvwkQ61YBbiqi/aQySU=
-Date: Fri, 17 Jan 2013 15:52:12 BRT
+Date: Fri, 17 Jan 2014 15:52:12 BRT
 ```
 
 ### Response
@@ -404,10 +421,10 @@ HTTP/1.1 204 No Content
 Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
 Accept-Language: en-us,pt-br
-Content-Type: application/vnd.shelter+json
-Content-Length: 0
 Content-Language: en-us
-Date: Thu, 17 Jan 2013 15:52:13 UTC
+Content-Length: 0
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Fri, 17 Jan 2014 15:52:12 BRT
 ```
 
 # /domains
@@ -420,9 +437,9 @@ Example:
 ```http
 GET /domains HTTP/1.1
 Accept: application/vnd.shelter+json
-Accept-Language: en-us
 Accept-Charset: utf-8
-Content-Length: 0
+Accept-Language: en-us
 Authorization: shelter 1:F9FMsk3Jn0kwltAi3sgqhdG7poY=
-Date: Fri, 17 Jan 2013 15:49:34 BRT
+Content-Length: 0
+Date: Fri, 17 Jan 2014 15:49:34 BRT
 ```
