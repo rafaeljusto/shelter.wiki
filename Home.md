@@ -1,7 +1,9 @@
 # Shelter Project
 ## Making the Registry life easier
 
-This project started as an idea in LACTLD 2013, leaded by Hugo Salgado (NIC.CL) for something that already had in the brazillian registry (NIC.br). The basic functions of the system were described while we were in the meeting. The objective is to make a tool to verify and alert domains that have any DNS or DNSSEC problem to help the DNS system infrastructure.
+System created for registries to periodically validate and alert domains about DNS or DNSSEC misconfiguration.
+
+The idea started at the roundtable "DNSSEC: cooperation for the uptake of regional initiatives" in LACTLD Tech Workshop occured in Panama City, Panama on September of 2013. The roundtable was leaded by Hugo Salgado (.cl); Rafael Dantas Justo (.br); Robert Martin- Legene (PCH). Many others participants from other registries of Latin America also contributed with ideas for the project.
 
 ***
 
