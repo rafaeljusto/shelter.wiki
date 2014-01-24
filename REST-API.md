@@ -439,7 +439,87 @@ GET /domains HTTP/1.1
 Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
 Accept-Language: en-us
-Authorization: shelter 1:F9FMsk3Jn0kwltAi3sgqhdG7poY=
+Authorization: shelter 1:P2He1qWyvCXF7Pi6zWdeRN2vX6g=
 Content-Length: 0
-Date: Fri, 17 Jan 2014 15:49:34 BRT
+Date: Fri, 17 Jan 2014 15:55:58 BRT
+```
+
+### Response
+
+Example:
+```http
+HTTP/1.1 200 OK
+Accept: application/vnd.shelter+json
+Accept-Charset: utf-8
+Accept-Language: en-us,pt-br
+Content-Language: en-us
+Content-Length: 1253
+Content-Md5: oBDHfK1nvYriw1CosdNGKw==
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Fri, 17 Jan 2014 15:55:58 BRT
+```
+
+```json
+{
+  "page":0, 
+  "pageSize":0,
+  "numberOfPages":0,
+  "numberOfItems":2,
+  "domains": [
+    {
+      "fqdn":"example1.com.br.",
+      "nameservers": [
+        {
+          "host": "ns1.example1.com.br.",
+          "ipv4": "192.0.2.1",
+          "ipv6": "fc00::1",
+          "lastStatus": "TIMEOUT",
+          "lastCheckAt": "2014-01-24T13:27:13.249-02:00",
+          "lastOKAt": "0001-01-01T00:00:00Z"
+        },
+        {
+          "host": "ns2.example1.com.br.",
+          "ipv4": "192.0.2.2",
+          "ipv6": "fc00::2",
+          "lastStatus": "TIMEOUT",
+          "lastCheckAt": "2014-01-24T13:27:16.249-02:00",
+          "lastOKAt": "0001-01-01T00:00:00Z"
+        }
+      ],
+      "links": [
+        { "types": ["self"], "href":"/domain/example1.com.br." }
+      ]
+    },
+    {
+      "fqdn": "example2.com.br.",
+      "nameservers":[ 
+        {
+          "host": "ns1.example2.com.br.",
+          "ipv4":"192.0.2.3",
+          "ipv6":"fc00::3",
+          "lastStatus":"OK",
+          "lastCheckAt":"0001-01-01T00:00:00Z",
+          "lastOKAt":"0001-01-01T00:00:00Z"
+        },
+        {
+          "host":"ns2.example2.com.br.",
+          "ipv4":"192.0.2.4",
+          "ipv6":"fc00::4",
+          "lastStatus":"OK",
+          "lastCheckAt":"0001-01-01T00:00:00Z",
+          "lastOKAt":"0001-01-01T00:00:00Z"
+        }
+      ],
+      "links": [
+        { "types": ["self"], "href": "/domain/example2.com.br." }
+      ]
+    }
+  ],
+  "links": [
+    { "types": ["first"], "href": "/domains/?pagesize=0\u0026page=1\u0026orderby=" },
+    { "types": ["last"], "href": "/domains/?pagesize=0\u0026page=0\u0026orderby=" },
+    { "types": ["next"], "href": "/domains/?pagesize=0\u0026page=1\u0026orderby=" },
+    { "types": ["prev"], "href": "/domains/?pagesize=0\u0026page=-1\u0026orderby=" }
+  ]
+}
 ```
