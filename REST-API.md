@@ -195,7 +195,9 @@ All objects have versions, you can store this versions (sent in ETag HTTP respon
 
 The If-None-Match HTTP header is the opposite of the If-Match HTTP header. Only perform the action if the current object version don't match with the version defined on this HTTP header.
 
-The REST API allows creating, updating and deleting a domain from the Shelter system. Bellow you will find the supported URIs.
+***
+
+The REST API allows creating, updating and deleting a domain from the Shelter system. Bellow you will find the supported URIs. All examples were generated using a Go test program that can be found [here](https://github.com/rafaeljusto/shelter/wiki/REST-API-Examples-Program).
 
 # /domain/{FQDN}
 
