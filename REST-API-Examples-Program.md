@@ -12,6 +12,7 @@ import (
 	"io/ioutil"
 	"net/http"
 	"net/http/httputil"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -200,6 +201,10 @@ func main() {
 		if !strings.Contains(requestHeaderStr, "Content-Length") {
 			requestHeaderStr += "\nContent-Length: " + strconv.FormatInt(request.ContentLength, 10)
 		}
+		requestHeaderOrdered := strings.Split(requestHeaderStr, "\n")[1:]
+		sort.Strings(requestHeaderOrdered)
+		requestHeaderStr = strings.Split(requestHeaderStr, "\n")[0] + "\n" +
+			strings.Join(requestHeaderOrdered, "\n")
 
 		requestBodyJSON := ""
 		if len(item.body) > 0 {
@@ -220,9 +225,13 @@ func main() {
 		if !strings.Contains(responseHeaderStr, "Content-Length") {
 			responseHeaderStr += "\nContent-Length: " + strconv.FormatInt(response.ContentLength, 10)
 		}
+		responseHeaderOrdered := strings.Split(responseHeaderStr, "\n")[1:]
+		sort.Strings(responseHeaderOrdered)
+		responseHeaderStr = strings.Split(responseHeaderStr, "\n")[0] + "\n" +
+			strings.Join(responseHeaderOrdered, "\n")
 
 		responseBodyJSON := ""
-		if response.ContentLength > 0 && response.Body != nil {
+		if response.ContentLength > 0 && response.Body != nil && item.method != "HEAD" {
 			content, err := ioutil.ReadAll(response.Body)
 			response.Body.Close()
 
