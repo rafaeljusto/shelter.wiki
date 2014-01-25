@@ -347,7 +347,7 @@ Last-Modified: Fri, 17 Jan 2014 15:49:34 BRT
       "host": "ns3.example.com.br.",
       "ipv4": "192.0.2.3",
       "ipv6": "fc00::3",
-      "lastStatus": "OK",
+      "lastStatus": "NOTCHECKED",
       "lastCheckAt": "0001-01-01T00:00:00Z",
       "lastOKAt": "0001-01-01T00:00:00Z"
     },
@@ -355,7 +355,7 @@ Last-Modified: Fri, 17 Jan 2014 15:49:34 BRT
       "host": "ns4.example.com.br.",
       "ipv4": "192.0.2.4",
       "ipv6": "fc00::4",
-      "lastStatus": "OK",
+      "lastStatus": "NOTCHECKED",
       "lastCheckAt": "0001-01-01T00:00:00Z",
       "lastOKAt": "0001-01-01T00:00:00Z"
     }
@@ -497,7 +497,7 @@ Date: Fri, 17 Jan 2014 15:55:58 BRT
           "host": "ns1.example2.com.br.",
           "ipv4":"192.0.2.3",
           "ipv6":"fc00::3",
-          "lastStatus":"OK",
+          "lastStatus":"NOTCHECKED",
           "lastCheckAt":"0001-01-01T00:00:00Z",
           "lastOKAt":"0001-01-01T00:00:00Z"
         },
@@ -505,7 +505,7 @@ Date: Fri, 17 Jan 2014 15:55:58 BRT
           "host":"ns2.example2.com.br.",
           "ipv4":"192.0.2.4",
           "ipv6":"fc00::4",
-          "lastStatus":"OK",
+          "lastStatus":"NOTCHECKED",
           "lastCheckAt":"0001-01-01T00:00:00Z",
           "lastOKAt":"0001-01-01T00:00:00Z"
         }
