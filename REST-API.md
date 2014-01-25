@@ -206,38 +206,41 @@ The REST API allows creating, updating and deleting a domain from the Shelter sy
 Example:
 ```http
 PUT /domain/example.com.br. HTTP/1.1
+Accept-Encoding: gzip
 Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
 Accept-Language: en-us
-Authorization: shelter 1:n5LW2FvNrVFBtR5/YBwsSpDkP7A=
-Content-Length: 385
-Content-MD5: KbKz608cFomq5zbyR4pu0g==
-Content-Type: application/vnd.shelter+json;charset=utf-8
-Date: Fri, 17 Jan 2014 15:11:31 BRT
+Authorization: shelter key01:+Pv4Fbn0XQ4SxrdUXD/uBNFjXHY=
+Content-Length: 384
+Content-Md5: KbKz608cFomq5zbyR4pu0g==
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Sat, 25 Jan 2014 14:37:56 BRST
+Host: localhost:4443
+User-Agent: Go 1.1 package http
 ```
 
 ```json
 {
-  "nameservers": [
-    {
-      "host": "ns1.example.com.br.",
-      "ipv4": "192.0.2.1",
-      "ipv6": "fc00::1"
-    },
-    {
-      "host": "ns2.example.com.br.",
-      "ipv4": "192.0.2.2",
-      "ipv6": "fc00::2"
-    }
-  ],
-  "dsset": [
-    {
-      "keytag": 48681,
-      "algorithm": 7,
-      "digest": "42CD908170D80FCD5B42F83A43166EE348785263",
-      "digestType": 1
-    }
-  ]
+ "nameservers": [
+  {
+   "host": "ns1.example.com.br.",
+   "ipv4": "192.0.2.1",
+   "ipv6": "fc00::1"
+  },
+  {
+   "host": "ns2.example.com.br.",
+   "ipv4": "192.0.2.2",
+   "ipv6": "fc00::2"
+  }
+ ],
+ "dsset": [
+  {
+   "keytag": 48681,
+   "algorithm": 7,
+   "digest": "42CD908170D80FCD5B42F83A43166EE348785263",
+   "digestType": 1
+  }
+ ]
 }
 ```
 
@@ -252,9 +255,9 @@ Accept-Language: en-us,pt-br
 Content-Language: en-us
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Fri, 17 Jan 2014 15:11:31 BRT
+Date: Sat, 25 Jan 2014 16:37:56 UTC
 Etag: 1
-Last-Modified: Fri, 17 Jan 2014 15:11:31 BRT
+Last-Modified: Sat, 25 Jan 2014 16:37:56 UTC
 Location: /domain/example.com.br.
 ```
 ## Update domain (PUT)
@@ -266,28 +269,31 @@ Example:
 PUT /domain/example.com.br. HTTP/1.1
 Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
+Accept-Encoding: gzip
 Accept-Language: en-us
-Authorization: shelter 1:VP7X5BMeGxrlwG9A3COdt8mMnIM=
-Content-Length: 228
-Content-MD5: ua5sEOAEHK0AyTEWUQJyCg==
-Content-Type: application/vnd.shelter+json;charset=utf-8
-Date: Fri, 17 Jan 2014 15:49:34 BRT
+Authorization: shelter key01:mCk8edyj4xVWzw34B2jKN6tPvX0=
+Content-Length: 227
+Content-Md5: ua5sEOAEHK0AyTEWUQJyCg==
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Sat, 25 Jan 2014 14:37:56 BRST
+Host: localhost:4443
+User-Agent: Go 1.1 package http
 ```
 
 ```json
 {
-  "nameservers": [
-    {
-      "host": "ns3.example.com.br.",
-      "ipv4": "192.0.2.3",
-      "ipv6": "fc00::3"
-    },
-    {
-      "host": "ns4.example.com.br.",
-      "ipv4": "192.0.2.4",
-      "ipv6": "fc00::4"
-    }
-  ]
+ "nameservers": [
+  {
+   "host": "ns3.example.com.br.",
+   "ipv4": "192.0.2.3",
+   "ipv6": "fc00::3"
+  },
+  {
+   "host": "ns4.example.com.br.",
+   "ipv4": "192.0.2.4",
+   "ipv6": "fc00::4"
+  }
+ ]
 }
 ```
 
@@ -302,9 +308,9 @@ Accept-Language: en-us,pt-br
 Content-Language: en-us
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Fri, 17 Jan 2014 15:49:34 BRT
+Date: Sat, 25 Jan 2014 16:37:56 UTC
 Etag: 2
-Last-Modified: Fri, 17 Jan 2014 15:49:34 BRT
+Last-Modified: Sat, 25 Jan 2014 16:37:56 UTC
 ```
 
 ## Retrieve domain (GET)
@@ -316,10 +322,14 @@ Example:
 GET /domain/example.com.br. HTTP/1.1
 Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
+Accept-Encoding: gzip
 Accept-Language: en-us
-Authorization: shelter 1:yIV5xHyhwr6s7fb3865XFThlHuc=
+Authorization: shelter key01:RqfJz7tfe+d63LMbYggoXI5vG/0=
 Content-Length: 0
-Date: Fri, 17 Jan 2014 15:49:39 BRT
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Sat, 25 Jan 2014 14:37:56 BRST
+Host: localhost:4443
+User-Agent: Go 1.1 package http
 ```
 
 ### Response
@@ -331,38 +341,43 @@ Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
 Accept-Language: en-us,pt-br
 Content-Language: en-us
-Content-Length: 416
-Content-Md5: A4S88ElNNJebHAbDJLzMUA==
+Content-Length: 432
+Content-Md5: rBwJtXF/GIWrk4IbZS3N4A==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Fri, 17 Jan 2014 15:49:39 BRT
+Date: Sat, 25 Jan 2014 16:37:56 UTC
 Etag: 2
-Last-Modified: Fri, 17 Jan 2014 15:49:34 BRT
+Last-Modified: Sat, 25 Jan 2014 14:37:56 BRST
 ```
 
 ```json
 {
-  "fqdn": "example.com.br.",
-  "nameservers": [
-    {
-      "host": "ns3.example.com.br.",
-      "ipv4": "192.0.2.3",
-      "ipv6": "fc00::3",
-      "lastStatus": "NOTCHECKED",
-      "lastCheckAt": "0001-01-01T00:00:00Z",
-      "lastOKAt": "0001-01-01T00:00:00Z"
-    },
-    {
-      "host": "ns4.example.com.br.",
-      "ipv4": "192.0.2.4",
-      "ipv6": "fc00::4",
-      "lastStatus": "NOTCHECKED",
-      "lastCheckAt": "0001-01-01T00:00:00Z",
-      "lastOKAt": "0001-01-01T00:00:00Z"
-    }
-  ],
-  "links": [
-    { "types": [ "self" ] , "href": "/domain/example.com.br." }
-  ]
+ "fqdn": "example.com.br.",
+ "nameservers": [
+  {
+   "host": "ns3.example.com.br.",
+   "ipv4": "192.0.2.3",
+   "ipv6": "fc00::3",
+   "lastStatus": "NOTCHECKED",
+   "lastCheckAt": "0001-01-01T00:00:00Z",
+   "lastOKAt": "0001-01-01T00:00:00Z"
+  },
+  {
+   "host": "ns4.example.com.br.",
+   "ipv4": "192.0.2.4",
+   "ipv6": "fc00::4",
+   "lastStatus": "NOTCHECKED",
+   "lastCheckAt": "0001-01-01T00:00:00Z",
+   "lastOKAt": "0001-01-01T00:00:00Z"
+  }
+ ],
+ "links": [
+  {
+   "types": [
+    "self"
+   ],
+   "href": "/domain/example.com.br."
+  }
+ ]
 }
 ```
 
@@ -376,9 +391,12 @@ HEAD /domain/example.com.br. HTTP/1.1
 Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
 Accept-Language: en-us
-Authorization: shelter 1:SpXNqI4Er0Q1tIWqkD8hiUgFNrY=
+Authorization: shelter key01:fwlgfmuAr/rH6pKeyCLvwEOP6fw=
 Content-Length: 0
-Date: Fri, 17 Jan 2014 15:51:39 BRT
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Sat, 25 Jan 2014 14:37:56 BRST
+Host: localhost:4443
+User-Agent: Go 1.1 package http
 ```
 
 ### Response
@@ -390,12 +408,12 @@ Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
 Accept-Language: en-us,pt-br
 Content-Language: en-us
-Content-Length: 416
-Content-Md5: A4S88ElNNJebHAbDJLzMUA==
+Content-Length: 432
+Content-Md5: rBwJtXF/GIWrk4IbZS3N4A==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Fri, 17 Jan 2014 15:51:39 BRT
+Date: Sat, 25 Jan 2014 16:37:56 UTC
 Etag: 2
-Last-Modified: Fri, 17 Jan 2014 15:49:34 BRT
+Last-Modified: Sat, 25 Jan 2014 14:37:56 BRST
 ```
 
 ## Remove domain (DELETE)
@@ -407,10 +425,14 @@ Example:
 DELETE /domain/example.com.br. HTTP/1.1
 Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
+Accept-Encoding: gzip
 Accept-Language: en-us
-Authorization: shelter 1:V81sFYX98bCi9O+DhSdkOumW1Ug=
+Authorization: shelter key01:m7nAWF3R3XAXd+Wcs1saljfP2pM=
 Content-Length: 0
-Date: Fri, 17 Jan 2014 15:52:12 BRT
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Sat, 25 Jan 2014 14:37:56 BRST
+Host: localhost:4443
+User-Agent: Go 1.1 package http
 ```
 
 ### Response
@@ -424,7 +446,7 @@ Accept-Language: en-us,pt-br
 Content-Language: en-us
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Fri, 17 Jan 2014 15:52:12 BRT
+Date: Sat, 25 Jan 2014 16:37:56 UTC
 ```
 
 # /domains
@@ -438,10 +460,14 @@ Example:
 GET /domains HTTP/1.1
 Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
+Accept-Encoding: gzip
 Accept-Language: en-us
-Authorization: shelter 1:P2He1qWyvCXF7Pi6zWdeRN2vX6g=
+Authorization: shelter key01:C5ke68DATnRo/5AYmtX8S2kBcAc=
 Content-Length: 0
-Date: Fri, 17 Jan 2014 15:55:58 BRT
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Sat, 25 Jan 2014 14:37:56 BRST
+Host: localhost:4443
+User-Agent: Go 1.1 package http
 ```
 
 ### Response
@@ -453,71 +479,91 @@ Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
 Accept-Language: en-us,pt-br
 Content-Language: en-us
-Content-Length: 1253
-Content-Md5: oBDHfK1nvYriw1CosdNGKw==
+Content-Length: 1125
+Content-Md5: xtCV5dIDHUfxknUSyPBUlQ==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Fri, 17 Jan 2014 15:55:58 BRT
+Date: Sat, 25 Jan 2014 16:37:56 UTC
 ```
 
 ```json
 {
-  "page": 1, 
-  "pageSize": 20,
-  "numberOfPages": 1,
-  "numberOfItems":2,
-  "domains": [
+ "page": 1,
+ "pageSize": 20,
+ "numberOfPages": 1,
+ "numberOfItems": 2,
+ "domains": [
+  {
+   "fqdn": "example1.com.br.",
+   "nameservers": [
     {
-      "fqdn":"example1.com.br.",
-      "nameservers": [
-        {
-          "host": "ns1.example1.com.br.",
-          "ipv4": "192.0.2.1",
-          "ipv6": "fc00::1",
-          "lastStatus": "TIMEOUT",
-          "lastCheckAt": "2014-01-24T13:27:13.249-02:00",
-          "lastOKAt": "0001-01-01T00:00:00Z"
-        },
-        {
-          "host": "ns2.example1.com.br.",
-          "ipv4": "192.0.2.2",
-          "ipv6": "fc00::2",
-          "lastStatus": "TIMEOUT",
-          "lastCheckAt": "2014-01-24T13:27:16.249-02:00",
-          "lastOKAt": "0001-01-01T00:00:00Z"
-        }
-      ],
-      "links": [
-        { "types": ["self"], "href":"/domain/example1.com.br." }
-      ]
+     "host": "ns1.example1.com.br.",
+     "ipv4": "192.0.2.1",
+     "ipv6": "fc00::1",
+     "lastStatus": "NOTCHECKED",
+     "lastCheckAt": "0001-01-01T00:00:00Z",
+     "lastOKAt": "0001-01-01T00:00:00Z"
     },
     {
-      "fqdn": "example2.com.br.",
-      "nameservers":[ 
-        {
-          "host": "ns1.example2.com.br.",
-          "ipv4":"192.0.2.3",
-          "ipv6":"fc00::3",
-          "lastStatus":"NOTCHECKED",
-          "lastCheckAt":"0001-01-01T00:00:00Z",
-          "lastOKAt":"0001-01-01T00:00:00Z"
-        },
-        {
-          "host":"ns2.example2.com.br.",
-          "ipv4":"192.0.2.4",
-          "ipv6":"fc00::4",
-          "lastStatus":"NOTCHECKED",
-          "lastCheckAt":"0001-01-01T00:00:00Z",
-          "lastOKAt":"0001-01-01T00:00:00Z"
-        }
-      ],
-      "links": [
-        { "types": ["self"], "href": "/domain/example2.com.br." }
-      ]
+     "host": "ns2.example1.com.br.",
+     "ipv4": "192.0.2.2",
+     "ipv6": "fc00::2",
+     "lastStatus": "NOTCHECKED",
+     "lastCheckAt": "0001-01-01T00:00:00Z",
+     "lastOKAt": "0001-01-01T00:00:00Z"
     }
-  ],
-  "links": [
-    { "types": ["first"], "href": "/domains/?pagesize=20&page=1&orderby=fqdn:asc" },
-    { "types": ["last"], "href": "/domains/?pagesize=20&page=1&orderby=fqdn:asc" },
-  ]
+   ],
+   "links": [
+    {
+     "types": [
+      "self"
+     ],
+     "href": "/domain/example1.com.br."
+    }
+   ]
+  },
+  {
+   "fqdn": "example2.com.br.",
+   "nameservers": [
+    {
+     "host": "ns1.example2.com.br.",
+     "ipv4": "192.0.2.3",
+     "ipv6": "fc00::3",
+     "lastStatus": "NOTCHECKED",
+     "lastCheckAt": "0001-01-01T00:00:00Z",
+     "lastOKAt": "0001-01-01T00:00:00Z"
+    },
+    {
+     "host": "ns2.example2.com.br.",
+     "ipv4": "192.0.2.4",
+     "ipv6": "fc00::4",
+     "lastStatus": "NOTCHECKED",
+     "lastCheckAt": "0001-01-01T00:00:00Z",
+     "lastOKAt": "0001-01-01T00:00:00Z"
+    }
+   ],
+   "links": [
+    {
+     "types": [
+      "self"
+     ],
+     "href": "/domain/example2.com.br."
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "types": [
+    "first"
+   ],
+   "href": "/domains/?pagesize=20\u0026page=1\u0026orderby=fqdn:asc"
+  },
+  {
+   "types": [
+    "last"
+   ],
+   "href": "/domains/?pagesize=20\u0026page=1\u0026orderby=fqdn:asc"
+  }
+ ]
 }
 ```
