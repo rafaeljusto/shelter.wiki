@@ -113,6 +113,33 @@ The Shelter system also sends back a domain object for you, but the format is sl
 }
 ```
 
+### FQDN
+
+In the response now we have the FQDN inside the object data, the reason for that is to identify witch FQDN you are managing when you receive a list of domain objects.
+
+### Nameservers
+
+Now for each nameserver we have some extra information sent in the response that identifies the current configuration state of the host from the scans results. The **lastStatus** field represents the status of the nameserver on the last scan, the possible values of this field are:
+
+| Status     | Description                                                             |
+|------------|-------------------------------------------------------------------------|
+| NOTCHECKED | Nameserver not checked yet                                              |
+| OK         | DNS configuration for this nameserver is OK                             |
+| TIMEOUT    | Network timeout while trying to reach the nameserver                    |
+| NOAA       | Nameserver has no authority over the domain                             |
+| UDN        | Domain does not exists for this nameserver                              |
+| UH         | Could not resolve nameserver's name (no glue)                           |
+| SERVFAIL   | Nameserver zone configuration problem, check log file of the nameserver |
+| QREFUSED   | DNS request was rejected by the nameserver                              |
+| CREFUSED   | Connection was refused by firewall or nameserver                        |
+| CNAME      | Domain name is a link in the zone APEX                                  |
+| NOTSYNCH   | Nameservers of this domain have a different version of the zone files   |
+| ERROR      | Generic error found in the nameserver                                   |
+
+The known the date that the **lastStatus** was applied you can check the **lastCheckAt** field. This fields represents the last time that this domain was scanned. The scan systems runs periodically, but the domain will not be selected to be scanned on every scan (for more details check the [Scan section in the Project Design page](https://github.com/rafaeljusto/shelter/wiki/Project-Design)).
+
+You also probably want to known when was the last time that a domain was well configured, so the field **lastOKAt** will be responsible for that. The dates found in the nameserver will also be used by the Shelter system to alert domain's owners about configuration problems.
+
 ***
 
 There're some HTTP headers that you will need to send on every request. We will explain each one bellow.
@@ -558,13 +585,13 @@ Date: Sat, 25 Jan 2014 16:37:56 UTC
    "types": [
     "first"
    ],
-   "href": "/domains/?pagesize=20\u0026page=1\u0026orderby=fqdn:asc"
+   "href": "/domains/?pagesize=20&page=1&orderby=fqdn:asc"
   },
   {
    "types": [
     "last"
    ],
-   "href": "/domains/?pagesize=20\u0026page=1\u0026orderby=fqdn:asc"
+   "href": "/domains/?pagesize=20&page=1&orderby=fqdn:asc"
   }
  ]
 }
