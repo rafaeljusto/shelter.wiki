@@ -2,7 +2,7 @@ Welcome to the Shelter REST API. With this API you can create your own applicati
 
 As the domain data of a registry is an important information, the REST server should be inside the registry infrastructure. The idea is that the Shelter system will receive requests only from the registry's front-end or back-end servers. For that reason you will need to define in the REST configuration the ACL addresses that are authorized to interact with the REST API.
 
-***
+## Request domain object
 
 Now let's talk about the main object that will be exchanged between you and the REST server, the domain object. To make it simpler we adopted [JSON](http://json.org/) format. The domain object has only the necessary information to validate the DNS and DNSSEC basic configurations, and also some contact information to send alert e-mails for the domain owners. Let's take a look on it:
 
@@ -54,9 +54,9 @@ The algorithm field is the same as for the DS related, you can check the possibl
 
 ### Owners
 
-The last group of the domain object is only a list of e-mails that are going to be alerted everytime that we found any configuration problem in the domain. For more information of how to configure the alert messages please check the section XXXXXXX [TODO].
+The last group of the domain object is only a list of e-mails that are going to be alerted everytime that we found any configuration problem in the domain. For more information of how to configure the alert messages please check the section XXXXXXX [[TODO]].
 
-***
+## Response domain object
 
 The Shelter system also sends back a domain object for you, but the format is slight different from the one you sent to the server. Let's take a look:
 
@@ -140,7 +140,35 @@ The known the date that the **lastStatus** was applied you can check the **lastC
 
 You also probably want to known when was the last time that a domain was well configured, so the field **lastOKAt** will be responsible for that. The dates found in the nameserver will also be used by the Shelter system to alert domain's owners about configuration problems.
 
-***
+### DSSet
+
+For each DS record we will also add some extra information on the response. To alert about DNSSEC signatures expiration, the Shelter system stores, on every scan, the expiration of the signature related to the DS record (DNSKEY) in the field **expiresAt**. This field will be used to send alerts to domain's owners in order to make them resign the zone before the signatures expires.
+
+In the same way of the nameserver, the DS record also have an status, that is stored in the **lastStatus** field, that represents the state in the last time that was scanned. A list of the possible values of this field is described bellow.
+
+| Status     | Description                                         |
+|------------|-----------------------------------------------------|
+| NOTCHECKED | DS record not checked yet                           |
+| OK         | DNSSEC configuration for this DS is OK              |
+| TIMEOUT    | Network timeout while trying to retrieve the DNSKEY |
+| NOSIG      | No RRSIG records found for the related DNSKEY       |
+| EXPSIG     | At least one RRSIG record was expired               |
+| NOKEY      | No DNSKEY was found with the keytag of the DS       |
+| NOSEP      | DNSKEY related to DS does not have the bit SEP on   |
+| SIGERR     | Error while checking DNSKEY signatures              |
+| DNSERR     | DNS error (check nameserver status)                 |
+
+The Shelter system also stores the last time that the domain was configured correctly with DNSSEC for the give DS record. This date can be found in the field **lastOKAt**, and is used for alerting domain's owners about DNSSEC problems.
+
+You are not going to see DNSKEYs in the response, because they were all converted into DS records during the create or update commands.
+
+### Links
+
+Each domain object can be linked to other resources, so in the response you will also receive a list of links for each domain. A link is represented by the field **types** that stores all possible types that point for the same URL, and by the field **href** that stores the URL. The possible types of a link can be found in the [IANA link relations XML](http://www.iana.org/assignments/link-relations/link-relations.xml).
+
+This links are really useful when you receive a list of domains and want to retrieve information from one of them. Using links will guarantee that your client application will always use the last APIs.
+
+## Request HTTP headers
 
 There're some HTTP headers that you will need to send on every request. We will explain each one bellow.
 
@@ -221,6 +249,10 @@ All objects have versions, you can store this versions (sent in ETag HTTP respon
 ### If-None-Match
 
 The If-None-Match HTTP header is the opposite of the If-Match HTTP header. Only perform the action if the current object version don't match with the version defined on this HTTP header.
+
+## Response HTTP headers
+
+[[TODO]]
 
 ***
 
