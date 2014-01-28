@@ -170,27 +170,27 @@ This links are really useful when you receive a list of domains and want to retr
 
 ## Request HTTP headers
 
-There're some HTTP headers that you will need to send on every request. We will explain each one bellow.
+There're some HTTP headers that you will need to send on every request, others HTTP headers are optional. The reason is that we use the HTTP headers for security verifications, and optionally to allow caching strategies. We will explain each one bellow.
 
 ### Method
 
-Method HTTP header tells the Shleter system what action do you want in the given URI. The allowed methods are described on each URI description bellow.
+Method HTTP header tells the Shleter system what action do you want in the given URI. The allowed methods are described on each URI description in the examples sections bellow in this document. For more information check the [RFC 2616 - 9](http://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html).
 
 ### Date
 
-To avoid reply attacks and as a part of the authorization data, the Date HTTP header is mandatory and must be always the current time, according to RFC 1123.
+To avoid [replay attacks](http://en.wikipedia.org/wiki/Replay_attack) and as a part of the authorization data, the Date HTTP header is mandatory and must be always the current time, according to RFC 1123. For more details check the [RFC 2616 - 14.18](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.18).
 
 ### Content-type
 
-The content type defines the format of the data. For now the Shelter system only supports **application/vnd.shelter+json**. To retrieve the supported content types of the server, you can always send a request with the method HEAD and check the Accept HTTTP header on the response. In the content type you also define the content charset as an option. For example, if your content is utf-8 the content type could be **application/vnd.shelter+json;charset=utf-8**. When there's no charset option the system will use utf-8.
+The content type defines the format of the data. For now the Shelter system only supports **application/vnd.shelter+json**. To retrieve the supported content types of the server, you can always send a request with the method HEAD and check the Accept HTTTP header on the response. In the content type you also define the content charset as an option. For example, if your content is utf-8 the content type could be **application/vnd.shelter+json;charset=utf-8**. When there's no charset option the system will use utf-8. For more details check the [RFC 2616 - 14.17](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.17).
 
 ### Content-Length
 
-Specify the size of the data.
+Specify the size of the data. For more details check the [RFC 2616 - 14.13](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.13).
 
 ### Content-MD5
 
-Guarantee the data integrity creating a MD5 hash of it and converting to base64. This is also used as a authorization data to validate the user access.
+Guarantee the data integrity creating a MD5 hash of it and converting to base64. This is also used as a authorization data to validate the user access and is mandatory when there's a message body. For more details check the [RFC 2616 - 14.15](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.15).
 
 ### Authorization
 
@@ -218,37 +218,35 @@ The final format of the Authorzation HTTP header should be:
 Authorization: shelter <AccessKeyID>:<SignedData>
 ```
 
-More examples of Authorization HTTP headers can be found on the bellow sections.
-
-Now let's take a look on the optional HTTP headers that the Shelter system supports.
+More examples of Authorization HTTP headers can be found on the bellow sections. For more details check the [RFC 2616 - 14.8](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.8).
 
 ### Accept
 
-You can specify the data formats that you support. The Shelter system will pick one of the to send back the data. Unfortunately for now is only supported the format **appplication/vnd.shelter+json**.
+You can specify the data formats that you support. The Shelter system will pick one of the to send back the data. For now the only supported format is **appplication/vnd.shelter+json**. This is an optional header, when is not informed, we assume that you support everything. For more details check the [RFC 2616 - 14.1](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.1).
 
 ### Accept-Charset
 
-In the same way that you can tell the data format that you desire, you can also tell the charset that you support. For now the Shelter system can only send responses in UTF-8.
+In the same way that you can tell the data format that you desire, you can also tell the charset that you support. For now the Shelter system can only send responses in UTF-8. This is an optional header, when is not informed, we assume that you support all charsets. For more details check the [RFC 2616 - 14.2](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.2).
 
 ### Accept-Language
 
-Shelter system can return many messages for you to give errors or reports. You can specify the language that you want for this messages. To see the languages that the Shelter system support, send a request with the HEAD HTTP method and check the Accept-Language HTTP header of the response.
+Shelter system can return many messages for you to alert about errors or reports. You can specify the language that you want for this messages. To see the languages that the Shelter system support, send a request with the HEAD HTTP method and check the Accept-Language HTTP header of the response. This is an optional field, if not informed the system will choose a default language to send back the message. For more details check the [RFC 2616 - 14.4](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.4).
 
 ### If-Modified-Since
 
-This is useful for caching the data. You add a condition that you want to perform the action only if the data associated with the URI has change since the date you send in the If-Modified-Since HTTP header. Useful when retrieving an object.
+This is useful for caching the data. You add a condition to perform the action only if the data associated with the URI had changed since the date you send in the If-Modified-Since HTTP header. Useful when retrieving an object to avoid spending bytes over the network when not necessary. This header is optional. For more details check the [RFC 2616 - 14.25](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.25).
 
 ### If-Unmodified-Since
 
-This is useful for caching the data. You add a condition that you want to perform the action only if the data associated with the URI has not change since the date you send in the If-Unmodified-Since HTTP header. Useful when removing an object.
+This is useful for caching the data. You add a condition to perform the action only if the data associated with the URI had not changed since the date you send in the If-Unmodified-Since HTTP header. Useful when removing an object to guarantee that no one updated the object after the version that you are trying to remote. This header is optional. For more details check the [RFC 2616 - 14.28](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.28).
 
 ### If-Match
 
-All objects have versions, you can store this versions (sent in ETag HTTP responses) and use them as conditions for the requests. This is very useful for concurrent transactions. The If-Match HTTP header only perform the action if the current object version is the same as defined on this HTTP header.
+All objects in the system have versions, you can store this versions (sent in ETag HTTP responses) and use them as conditions for the requests. This is very useful for concurrent transactions. The If-Match HTTP header only perform the action if the current object version is the same as defined on this HTTP header. This header is optional. For more details check the [RFC 2616 - 14.24](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.24).
 
 ### If-None-Match
 
-The If-None-Match HTTP header is the opposite of the If-Match HTTP header. Only perform the action if the current object version don't match with the version defined on this HTTP header.
+The If-None-Match HTTP header is the opposite of the If-Match HTTP header. Only perform the action if the current object version don't match with the version defined on this HTTP header. This header is optional. For more details check the [RFC 2616 - 14.26](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.26).
 
 ## Response HTTP headers
 
