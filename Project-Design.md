@@ -53,3 +53,29 @@ The objectivity of the collector component is to store a specific number of doma
 To manage (create, update, retrieve, delete) the objects that are going to be scanned we created a HTTP REST interface. We choose this interface because HTTP is a known protocol and make it easier to integrate with current registries systems. Bellow we will describe each part of the REST server.
 
 ![REST Diagram](http://dnsshelter.s3-website-sa-east-1.amazonaws.com/img/rest-diagram.png)
+
+The components were designed in a way to make it easy for maintenance and testing.
+
+### Server
+
+This component is responsible for listening the sockets, and loading the [ACL](http://en.wikipedia.org/wiki/Access_control_list) and messages configuration file. It launches the Mux component to deal with each request received via sockets.
+
+### Mux
+
+The Mux component is the first step when a new request arrives. It is the responsible for many initial checks that are listed bellow.
+
+* Remote address is in ACL
+* There's a handler to handle the given URI
+* Checking HTTP headers
+  * Accept-Language, if exists, has only supported values
+  * Accept, if exists, has only supported values
+  * Accept-Charset, if exists, has only supported values
+  * Content-Type, if exists, has a supported value
+  * Content-MD5, if exists, corresponds to the content MD5 hash
+  * Date, if exists, has a valid format and is inside the time frame
+  * Authorization has a valid content, this implies on the existence of the HTTP Date header field
+
+Beyond the HTTP header checks the Mux will also start the database connection, create the request context (we will explain later in the Context section) and finally call the handler to deal with the specific request.
+
+### Handler
+### Context
