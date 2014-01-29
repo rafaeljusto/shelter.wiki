@@ -413,6 +413,18 @@ User-Agent: Go 1.1 package http
 
 ### Response
 
+REST server can return for this service one of the HTTP status listed bellow.
+
+| HTTP Status                 | Description |
+|-----------------------------|-------------|
+| 201 (Created)               | Success HTTP status code |
+| 304 (Not Modified)          | When the condition of "If-Modified-Since" HTTP header is not satisfied |
+| 400 (Bad Request)           | Something wrong with the input data, check the message in the body for more details |
+| 403 (Forbidden)             | You are not allowed to access this server. Check the IP whitelist |
+| 409 (Conflict)              | Concurrency problem while saving the object |
+| 412 (Precondition Failed)   | When the condition of "If-Unmodified-Since", "If-Match" or "If-None-Match" HTTP headers are not satisfied |
+| 500 (Internal Server Error) | Something went wrong in the server. If the error persists check the server log file |
+
 Example:
 ```http
 HTTP/1.1 201 Created
@@ -466,6 +478,18 @@ User-Agent: Go 1.1 package http
 
 ### Response
 
+REST server can return for this service one of the HTTP status listed bellow.
+
+| HTTP Status                 | Description |
+|-----------------------------|-------------|
+| 204 (No Content)            | Success HTTP status code |
+| 304 (Not Modified)          | When the condition of "If-Modified-Since" HTTP header is not satisfied |
+| 400 (Bad Request)           | Something wrong with the input data, check the message in the body for more details |
+| 403 (Forbidden)             | You are not allowed to access this server. Check the IP whitelist |
+| 409 (Conflict)              | Concurrency problem while saving the object |
+| 412 (Precondition Failed)   | When the condition of "If-Unmodified-Since", "If-Match" or "If-None-Match" HTTP headers are not satisfied |
+| 500 (Internal Server Error) | Something went wrong in the server. If the error persists check the server log file |
+
 Example:
 ```http
 HTTP/1.1 204 No Content
@@ -500,6 +524,18 @@ User-Agent: Go 1.1 package http
 ```
 
 ### Response
+
+REST server can return for this service one of the HTTP status listed bellow.
+
+| HTTP Status                 | Description |
+|-----------------------------|-------------|
+| 200 (OK)                    | Success HTTP status code |
+| 304 (Not Modified)          | When the condition of "If-Modified-Since" HTTP header is not satisfied |
+| 400 (Bad Request)           | Something wrong with the input data, check the message in the body for more details |
+| 403 (Forbidden)             | You are not allowed to access this server. Check the IP whitelist |
+| 404 (Not Found)             | Domain object not found in the Shelter system |
+| 412 (Precondition Failed)   | When the condition of "If-Unmodified-Since", "If-Match" or "If-None-Match" HTTP headers are not satisfied |
+| 500 (Internal Server Error) | Something went wrong in the server. If the error persists check the server log file |
 
 Example:
 ```http
@@ -568,6 +604,18 @@ User-Agent: Go 1.1 package http
 
 ### Response
 
+REST server can return for this service one of the HTTP status listed bellow.
+
+| HTTP Status                 | Description |
+|-----------------------------|-------------|
+| 200 (OK)                    | Success HTTP status code |
+| 304 (Not Modified)          | When the condition of "If-Modified-Since" HTTP header is not satisfied |
+| 400 (Bad Request)           | Something wrong with the input data |
+| 403 (Forbidden)             | You are not allowed to access this server. Check the IP whitelist |
+| 404 (Not Found)             | Domain object not found in the Shelter system |
+| 412 (Precondition Failed)   | When the condition of "If-Unmodified-Since", "If-Match" or "If-None-Match" HTTP headers are not satisfied |
+| 500 (Internal Server Error) | Something went wrong in the server. If the error persists check the server log file |
+
 Example
 ```http
 HTTP/1.1 200 OK
@@ -603,6 +651,18 @@ User-Agent: Go 1.1 package http
 ```
 
 ### Response
+
+REST server can return for this service one of the HTTP status listed bellow.
+
+| HTTP Status                 | Description |
+|-----------------------------|-------------|
+| 204 (No Content)            | Success HTTP status code |
+| 304 (Not Modified)          | When the condition of "If-Modified-Since" HTTP header is not satisfied |
+| 400 (Bad Request)           | Something wrong with the input data, check the message in the body for more details |
+| 403 (Forbidden)             | You are not allowed to access this server. Check the IP whitelist |
+| 404 (Not Found)             | Domain object not found in the Shelter system |
+| 412 (Precondition Failed)   | When the condition of "If-Unmodified-Since", "If-Match" or "If-None-Match" HTTP headers are not satisfied |
+| 500 (Internal Server Error) | Something went wrong in the server. If the error persists check the server log file |
 
 Example:
 ```http
@@ -654,6 +714,15 @@ User-Agent: Go 1.1 package http
 ### Response
 
 In the response, with the list of domain objects, you will also receive some information about the pagination used for the returned result set. Beyond the filters we described above, the server will return the **numberOfPages**, that was calculated using the total number of items divided by the page size, and the **numberOfItems** that is the number of domains in the result set. You will also see in the end of the response **links** to make it easy to navigate automatically on the pagination.
+
+REST server can return for this service one of the HTTP status listed bellow.
+
+| HTTP Status                 | Description |
+|-----------------------------|-------------|
+| 200 (OK)                    | Success HTTP status code |
+| 400 (Bad Request)           | Something wrong with the input data, check the message in the body for more details |
+| 403 (Forbidden)             | You are not allowed to access this server. Check the IP whitelist |
+| 500 (Internal Server Error) | Something went wrong in the server. If the error persists check the server log file |
 
 Example:
 ```http
