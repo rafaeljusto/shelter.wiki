@@ -2,6 +2,21 @@ Welcome to the Shelter REST API. With this API you can create your own applicati
 
 As the domain data of a registry is an important information, the REST server should be inside the registry infrastructure. The idea is that the Shelter system will receive requests only from the registry's front-end or back-end servers. For that reason you will need to define in the REST configuration the ACL addresses that are authorized to interact with the REST API.
 
+## Table of Contents
+- [Request domain object](#request-domain-object)
+- [Response domain object](#response-domain-object)
+- [Response message object](#response-message-object)
+- [Request HTTP headers](#request-http-headers)
+- [Response HTTP headers](#response-http-headers)
+- [URI /domain/{FQDN}](#domainfqdn)
+  - [Create domain](#create-domain-put)
+  - [Update domain](#update-domain-put)
+  - [Retrieve domain](#retrieve-domain-get)
+  - [Retrieve domain metadata](#retrieve-domain-metadata-head)
+  - [Remove domain](#remove-domain-delete)
+- [URI /domains](#domains)
+  - [Retrieve domains](#retrieve-domains-get)
+
 ## Request domain object
 
 Now let's talk about the main object that will be exchanged between you and the REST server, the domain object. To make it simpler we adopted [JSON](http://json.org/) format. The domain object has only the necessary information to validate the DNS and DNSSEC basic configurations, and also some contact information to send alert e-mails for the domain owners. Let's take a look on it:
@@ -177,7 +192,8 @@ When something goes wrong because of the request data, or the server wants to se
   "id": "accept-error",
   "message": "Shelter REST server can only return messages in application/vnd.shelter+json format",
   "links": [
-    { "type": [ "related" ], "href": "/domain/example.com.br." }
+    { "type": [ "related" ], "href": "/domain/example.com.br." },
+    ...
   ]
 }
 ```
@@ -226,7 +242,7 @@ Method HTTP header tells the Shleter system what action do you want in the given
 
 ### Date
 
-To avoid [replay attacks](http://en.wikipedia.org/wiki/Replay_attack) and as a part of the authorization data, the Date HTTP header is mandatory and must be always the current time, according to RFC 1123. For more details check the [RFC 2616 - 14.18](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.18).
+To avoid [replay attacks](http://en.wikipedia.org/wiki/Replay_attack) and as a part of the authorization data, the Date HTTP header is mandatory and must be always the current time, using the RFC 1123 format. For more details check the [RFC 2616 - 14.18](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.18).
 
 ### Content-Type
 
@@ -238,7 +254,7 @@ Specify the size of the data. For more details check the [RFC 2616 - 14.13](http
 
 ### Content-MD5
 
-Guarantee the data integrity creating a MD5 hash of it and converting to base64. This is also used as a authorization data to validate the user access and is mandatory when there's a message body. For more details check the [RFC 2616 - 14.15](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.15).
+Guarantee the data integrity creating a MD5 hash of it and encoding to base64. This is also used as a authorization data to validate the user access and is mandatory when there's a message body. For more details check the [RFC 2616 - 14.15](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.15).
 
 ### Authorization
 
@@ -318,14 +334,31 @@ The content type defines the format of the data. For now the Shelter system only
 
 ### Content-Language
 
-REST server can return many messages due to errors, this HTTP header will tell you in which language these messages are. You can also change the language used by the REST server, sending in the request the "Accept-Language" header. For more details check the [RFC 2616 - 14.12](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.12).
+REST server can return many messages due to errors, this HTTP header will tell you in which language these messages are. You can also change the language used by the REST server, sending in the request the "Accept-Language" header. It will be sent on every response. For more details check the [RFC 2616 - 14.12](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.12).
 
 ### Content-Length
+
+Inform the data size. The REST server always sent this header in the response. For more details check the [RFC 2616 - 14.13](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.13).
+
 ### Content-MD5
+
+Guarantee the data integrity creating a MD5 hash of it and encoding to base64. This header will be sent in the response only if there's some content. For more details check the [RFC 2616 - 14.15](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.15).
+
 ### Date
+
+Date used only as a reference of the time that the request was executed on the server, it will be in the RFC 1123 format. This header will be sent on every response. For more details check the [RFC 2616 - 14.18](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.18).
+
 ### ETag
+
+Represents the object version, that in the Shelter system, is an incremental number. You can use it to control object updates concurrency and caching. This header will be sent on the response every-time you retrieve or update a single object. For more details check the [RFC 2616 - 14.19](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.19).
+
 ### Last-Modified
+
+Represents the date that the object was last modified. You can use it to control object updates concurrency and caching. As the ETag header field this header will also be sent on the response every-time you retrieve or update a single object. It uses the RFC 1123 format. For more details check the [RFC 2616 - 14.29](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.29).
+
 ### Location
+
+Returns the URI of the newly created object, and make it easy to automate your client. This HTTP header is sent only on the object creation. For more details check the [RFC 2616 - 14.30](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.30).
 
 ***
 
@@ -585,7 +618,7 @@ Date: Sat, 25 Jan 2014 16:37:56 UTC
 
 # /domains
 
-## Retrieve domain (GET)
+## Retrieve domains (GET)
 
 Retrieve the list of domains stored in the Shelter system could be a problem when we are talking about more than 1 million domains. For that reason this service allows filters to create a pagination of the result set. The possible filter values are:
 
