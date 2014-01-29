@@ -1,5 +1,9 @@
 This section describes the project design, that was created with the objectivity to have great performance and easy-to-use interface. The main idea of this project is to make it easy for a registry or a provider to control your client's DNS servers, helping them to configure them correctly.
 
+## Table Of Contents
+- [Scan](#scan)
+- [REST](#rest)
+
 ## Scan
 
 The core of this project is the domain scan system, that is responsible for checking the DNS and DNSSEC configuration of each domain registered in the Shelter's database. Each time that the scan job is started, an algorithm select the domains to be checked, giving priority for the domains that already had problems in the last check.
@@ -43,3 +47,9 @@ After the new state is applied the domain object is sent to the collector compon
 ### Collector
 
 The objectivity of the collector component is to store a specific number of domains sent by the querier component, and than save all then at once in the database. With that we minimize the database I/O.
+
+## REST
+
+To manage (create, update, retrieve, delete) the objects that are going to be scanned we created a HTTP REST interface. We choose this interface because HTTP is a known protocol and make it easier to integrate with current registries systems. Bellow we will describe each part of the REST server.
+
+![REST Diagram](http://dnsshelter.s3-website-sa-east-1.amazonaws.com/img/rest-diagram.png)
