@@ -692,7 +692,7 @@ For example, if I want to show the second page of the result set with 20 items p
 /domains?pagesize=20&page=2&orderby=fqdn:desc
 ```
 
-When no filter is given, the system will define default values for the pagination. In any case the system will return all the result set automatically, but you can set a page size bigger enough to return in only one page (at your own risk).
+When no filter is given, the system will define default values for the pagination. In any case the system will return all the result set automatically, but you can set a page size bigger enough to return in only one page (at your own risk). This service doesn't support caching HTTP headers for now (If-Modified-Since, If-Unmodified-Since, If-Match or If-None-Match).
 
 ### Request
 
