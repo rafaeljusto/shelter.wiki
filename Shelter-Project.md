@@ -1,4 +1,3 @@
-# Shelter Project
 ## Making the Registry life easier
 
 System created for registries to periodically validate and alert domains about DNS or DNSSEC misconfiguration.
@@ -9,3 +8,4 @@ The idea started at the roundtable "DNSSEC: cooperation for the uptake of region
 
 1. [Design](https://github.com/rafaeljusto/shelter/wiki/Project-Design)
 2. [REST API](https://github.com/rafaeljusto/shelter/wiki/REST-API)
+3. [Performance](https://github.com/rafaeljusto/shelter/wiki/Performance)
