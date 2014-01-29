@@ -168,6 +168,54 @@ Each domain object can be linked to other resources, so in the response you will
 
 This links are really useful when you receive a list of domains and want to retrieve information from one of them. Using links will guarantee that your client application will always use the last APIs.
 
+## Response message object
+
+When something goes wrong because of the request data, or the server wants to send you a message, you will receive the message object as response. Let's have a look:
+
+```json
+{
+  "id": "accept-error",
+  "message": "Shelter REST server can only return messages in application/vnd.shelter+json format",
+  "links": [
+    { "type": [ "related" ], "href": "/domain/example.com.br." }
+  ]
+}
+```
+
+### Id and Message
+
+An easy way to program your system to do something when receive an specific error. Bellow you will find each possible id that can be returned with the related message. The message can be translated to other languages according to the **Accept-Language** HTTP header field sent in the request.
+
+| id                      | message                                                                      |
+|-------------------------|------------------------------------------------------------------------------|
+| accept-error            | Shelter REST server can only return messages in application/vnd.shelter+json format |
+| accept-charset-error    | Shelter REST server can only return messages in UTF-8 charset |
+| accept-language-error   | Shelter REST server don't support the desired language |
+| invalid-uri             | URI has an invalid format |
+| date-missing            | HTTP header Date missing |
+| invalid-header-date     | One ore more dates in HTTP header have an invalid format |
+| content-type-missing    | HTTP header Content-Type missing |
+| invalid-content-type    | Content Type not supported |
+| content-md5-missing     | HTTP header Content-MD5 missing |
+| invalid-content-md5     | Content MD5 hash doesn't match with HTTP header |
+| invalid-json-content    | JSON content has an invalid format |
+| invalid-date-time-frame | Date in HTTP header is outside the time frame |
+| authorization-missing   | HTTP header Authorization missing |
+| invalid-authorization   | HTTP header Authorization has an invalid format |
+| secret-not-found        | HTTP header Authorization has an unknown secret id |
+| invalid-if-match        | If-Match HTTP header should be a number related to an entity version |
+| invalid-if-none-match   | If-None-Match HTTP header should be a number related to an entity version |
+| if-match-failed         | Object has a different ETag from the ETags defined in the If-Match HTTP header field |
+| if-none-match-failed    | Object has one of the ETags defined in the If-None-Match HTTP header field |
+| conflict                | Object was already modified since your object's version, please update the object using the last version of it |
+| invalid-query-order-by  | Query string has an invalid order-by filter |
+| invalid-query-page-size | Query string has an invalid page size filter. It must be a number |
+| invalid-query-page      | Query string has an invalid current page filter. It must be a number   |
+
+### Links
+
+As described in the domain object the links attribute are used to associate, in this case a message to a object of the system (that will be probably a domain). A link is represented by the field **types** that stores all possible types that point for the same URL, and by the field **href** that stores the URL. The possible types of a link can be found in the [IANA link relations XML](http://www.iana.org/assignments/link-relations/link-relations.xml).
+
 ## Request HTTP headers
 
 There're some HTTP headers that you will need to send on every request, others HTTP headers are optional. The reason is that we use the HTTP headers for security verifications, and optionally to allow caching strategies. We will explain each one bellow.
@@ -180,7 +228,7 @@ Method HTTP header tells the Shleter system what action do you want in the given
 
 To avoid [replay attacks](http://en.wikipedia.org/wiki/Replay_attack) and as a part of the authorization data, the Date HTTP header is mandatory and must be always the current time, according to RFC 1123. For more details check the [RFC 2616 - 14.18](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.18).
 
-### Content-type
+### Content-Type
 
 The content type defines the format of the data. For now the Shelter system only supports **application/vnd.shelter+json**. To retrieve the supported content types of the server, you can always send a request with the method HEAD and check the Accept HTTTP header on the response. In the content type you also define the content charset as an option. For example, if your content is utf-8 the content type could be **application/vnd.shelter+json;charset=utf-8**. When there's no charset option the system will use utf-8. For more details check the [RFC 2616 - 14.17](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.17).
 
@@ -250,7 +298,34 @@ The If-None-Match HTTP header is the opposite of the If-Match HTTP header. Only 
 
 ## Response HTTP headers
 
-[[TODO]]
+The REST server also send some HTTP headers in the response that describes what the systems supports. Bellow you will find a description of each HTTP response header.
+
+### Accept
+
+Return all formats that the REST server supports. For now is only **application/vnd.shelter+json**. This header will be sent on every response. For more details check the [RFC 2616 - 14.1](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.1).
+
+### Accept-Language
+
+Return all supported languages of the system. This header will be sent on every response. For more details check the [RFC 2616 - 14.4](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.4).
+
+### Accept-Charset
+
+Return the supported charsets of the REST server. For now we only supports utf-8, if you use another charset (like iso-8859-1) you should convert it before sending it to the REST server. This header will be sent on every response. For more details check the [RFC 2616 - 14.2](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.2).
+
+### Content-Type
+
+The content type defines the format of the data. For now the Shelter system only supports **application/vnd.shelter+json**. This header will be sent on every response, even if there's no content (check Content-Length to known if there's data or not). For more details check the [RFC 2616 - 14.17](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.17).
+
+### Content-Language
+
+REST server can return many messages due to errors, this HTTP header will tell you in which language these messages are. You can also change the language used by the REST server, sending in the request the "Accept-Language" header. For more details check the [RFC 2616 - 14.12](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.12).
+
+### Content-Length
+### Content-MD5
+### Date
+### ETag
+### Last-Modified
+### Location
 
 ***
 
@@ -512,6 +587,20 @@ Date: Sat, 25 Jan 2014 16:37:56 UTC
 
 ## Retrieve domain (GET)
 
+Retrieve the list of domains stored in the Shelter system could be a problem when we are talking about more than 1 million domains. For that reason this service allows filters to create a pagination of the result set. The possible filter values are:
+
+* **pagesize**: Number of items that are going to be shown in one page
+* **page**: Defines the current page that you want to show
+* **orderby**: Order by a specific field and define the direction of the sort. The format used must be ```<field1>:<direction1>@<field2>:<direction2>@...@<fieldN>:<directionN>```, where **field** can be for now **fqdn** or **lastmodified**, and the **direction** can be **asc** for ascending or **desc** for descending.
+
+For example, if I want to show the second page of the result set with 20 items per page, ordering by FQDN in descending direction, it will be:
+
+```
+/domains?pagesize=20&page=2&orderby=fqdn:desc
+```
+
+When no filter is given, the system will define default values for the pagination. In any case the system will return all the result set automatically, but you can set a page size bigger enough to return in only one page (at your own risk).
+
 ### Request
 
 Example:
@@ -530,6 +619,8 @@ User-Agent: Go 1.1 package http
 ```
 
 ### Response
+
+In the response, with the list of domain objects, you will also receive some information about the pagination used for the returned result set. Beyond the filters we described above, the server will return the **numberOfPages**, that was calculated using the total number of items divided by the page size, and the **numberOfItems** that is the number of domains in the result set. You will also see in the end of the response **links** to make it easy to navigate automatically on the pagination.
 
 Example:
 ```http
