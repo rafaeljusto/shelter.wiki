@@ -77,5 +77,10 @@ The Mux component is the first step when a new request arrives. It is the respon
 
 Beyond the HTTP header checks the Mux will also start the database connection, create the request context (we will explain later in the Context section) and finally call the handler to deal with the specific request.
 
+After the handler has finish its job, the Mux will use the information stored in the context to build the response to the client. It will also set the following HTTP headers in every response: Content-Type, Content-Length, Content-Language, Content-MD5 (if there's a content), Accept, Accept-Language, Accept-Charset, Accept-Encoding and Date. In case of a HEAD method Mux will ignore the content stored in the context.
+
 ### Handler
+
+
+
 ### Context
