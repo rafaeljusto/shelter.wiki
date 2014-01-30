@@ -6,6 +6,8 @@ The system was designed with modules that can independently be turned off or on,
 
 ![Scan Diagram](http://dnsshelter.s3-website-sa-east-1.amazonaws.com/img/shelter-architecture.png)
 
+In the following sections we are going to describe each module.
+
 ## Table Of Contents
 - [Scan](#scan)
 - [REST](#rest)
