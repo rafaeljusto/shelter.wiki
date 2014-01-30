@@ -1,5 +1,11 @@
 This section describes the project design, that was created with the objectivity to have great performance and easy-to-use interface. The main idea of this project is to make it easy for a registry or a provider to control your client's DNS servers, helping them to configure them correctly.
 
+![Scan Diagram](http://dnsshelter.s3-website-sa-east-1.amazonaws.com/img/shelter-modules.png)
+
+The system was designed with modules that can independently be turned off or on, allowing you to have different instances of the shelter system, each one with a different row. This could bring the redundancy and scalability that you need. If you have a many servers and load balancers, one possible idea of architecture could be:
+
+![Scan Diagram](http://dnsshelter.s3-website-sa-east-1.amazonaws.com/img/shelter-architecture.png)
+
 ## Table Of Contents
 - [Scan](#scan)
 - [REST](#rest)
