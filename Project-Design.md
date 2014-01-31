@@ -20,6 +20,8 @@ The core of this project is the domain scan system, that is responsible for chec
 
 The scan system was decomposed in different components to have one component for each I/O operation type. Each component runs in an different go routine and can work concurrently. The data shared between the go routine (that are domain objects) is passed using channels in a producer/consumer schema, so we don't need to lock any structure. All channels have buffers, so each part can queue many domains before it gets blocked waiting for the other component to consume the data.
 
+**Alert:** Do not use this module behind a [stateful firewall](http://en.wikipedia.org/wiki/Stateful_firewall) because it does a lot of DNS queries.
+
 ### Injector
 
 Responsable for retrieving the data from the database, it uses the strategy of retrieving the domain as soon as it is selected by the database. The main objectivity for creating this component is avoid loosing time during the database I/O. The following rules are going to be applied to each domain to decide if it is going to be checked or not:
