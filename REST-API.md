@@ -686,6 +686,8 @@ Date: Sat, 25 Jan 2014 16:37:56 UTC
 
 ### Request
 
+This service doesn't support caching HTTP headers for now (If-Modified-Since, If-Unmodified-Since, If-Match or If-None-Match).
+
 Example:
 ```http
 PUT /domain/br. HTTP/1.1
@@ -719,6 +721,15 @@ User-Agent: Go 1.1 package http
 ```
 
 ### Response
+
+REST server can return for this service one of the HTTP status listed bellow.
+
+| HTTP Status                 | Description |
+|-----------------------------|-------------|
+| 200 (OK)                    | Success HTTP status code |
+| 400 (Bad Request)           | Something wrong with the input data, check the message in the body for more details |
+| 403 (Forbidden)             | You are not allowed to access this server. Check the IP whitelist |
+| 500 (Internal Server Error) | Something went wrong in the server. If the error persists check the server log file |
 
 Example:
 ```http
