@@ -14,6 +14,8 @@ As the domain data of a registry is an important information, the REST server sh
   - [Retrieve domain](#retrieve-domain-get)
   - [Retrieve domain metadata](#retrieve-domain-metadata-head)
   - [Remove domain](#remove-domain-delete)
+- [URI /domain/{FQDN}/verification](#domainfqdnverification)
+  - [Scan domain](#scan-domain-put)
 - [URI /domains](#domains)
   - [Retrieve domains](#retrieve-domains-get)
 
@@ -441,6 +443,8 @@ Location: /domain/example.com.br.
 ```
 ## Update domain (PUT)
 
+This action will overwrite the object persisted on the Shelter system. If you don't send a part of the object, for example the DS set, the Shelter system will understand that the DS set stored should be removed.
+
 ### Request
 
 Example:
@@ -674,6 +678,92 @@ Content-Language: en-us
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
 Date: Sat, 25 Jan 2014 16:37:56 UTC
+```
+
+# /domain/{FQDN}/verification
+
+## Scan domain (PUT)
+
+### Request
+
+Example:
+```http
+PUT /domain/br. HTTP/1.1
+Accept-Encoding: gzip
+Accept: application/vnd.shelter+json
+Accept-Charset: utf-8
+Accept-Language: en-us
+Authorization: shelter key01:+Pv4Fbn0XQ4SxrdUXD/uBNFjXHY=
+Content-Length: 384
+Content-Md5: KbKz608cFomq5zbyR4pu0g==
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Sat, 25 Jan 2014 14:37:56 BRST
+Host: localhost:4443
+User-Agent: Go 1.1 package http
+```
+
+```json
+{
+ "nameservers": [
+  {
+   "host": "a.dns.br.",
+   "ipv4": "200.160.0.10",
+   "ipv6": "2001:12ff::10"
+  },
+  {
+   "host": "b.dns.br.",
+   "ipv4": "200.189.41.10"
+  }
+ ]
+}
+```
+
+### Response
+
+Example:
+```http
+HTTP/1.1 200 OK
+Accept: application/vnd.shelter+json
+Accept-Charset: utf-8
+Accept-Language: en-us,pt-br
+Content-Language: en-us
+Content-Length: 432
+Content-Md5: rBwJtXF/GIWrk4IbZS3N4A==
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Sat, 25 Jan 2014 16:37:56 UTC
+Etag: 2
+Last-Modified: Sat, 25 Jan 2014 14:37:56 BRST
+```
+
+```json
+{
+ "fqdn": "br.",
+ "nameservers": [
+  {
+   "host": "a.dns.br.",
+   "ipv4": "200.160.0.10",
+   "ipv6": "2001:12ff::10",
+   "lastStatus": "OK",
+   "lastCheckAt": "0001-01-01T00:00:00Z",
+   "lastOKAt": "0001-01-01T00:00:00Z"
+  },
+  {
+   "host": "b.dns.br.",
+   "ipv4": "200.189.41.10",
+   "lastStatus": "OK",
+   "lastCheckAt": "0001-01-01T00:00:00Z",
+   "lastOKAt": "0001-01-01T00:00:00Z"
+  }
+ ],
+ "links": [
+  {
+   "types": [
+    "self"
+   ],
+   "href": "/domain/example.com.br."
+  }
+ ]
+}
 ```
 
 # /domains
