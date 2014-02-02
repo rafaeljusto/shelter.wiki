@@ -690,7 +690,7 @@ This service doesn't support caching HTTP headers for now (If-Modified-Since, If
 
 Example:
 ```http
-PUT /domain/br. HTTP/1.1
+PUT /domain/br./verification HTTP/1.1
 Accept-Encoding: gzip
 Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
