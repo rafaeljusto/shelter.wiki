@@ -226,7 +226,7 @@ When something goes wrong because of the request data, or the server wants to se
   "id": "accept-error",
   "message": "Shelter REST server can only return messages in application/vnd.shelter+json format",
   "links": [
-    { "type": [ "related" ], "href": "/domain/example.com.br." },
+    { "types": [ "related" ], "href": "/domain/example.com.br." },
     ...
   ]
 }
