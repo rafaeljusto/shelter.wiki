@@ -5,6 +5,7 @@ As the domain data of a registry is an important information, the REST server sh
 ## Table of Contents
 - [Request domain object](#request-domain-object)
 - [Response domain object](#response-domain-object)
+- [Response scan object](#response-scan-object)
 - [Response message object](#response-message-object)
 - [Request HTTP headers](#request-http-headers)
 - [Response HTTP headers](#response-http-headers)
@@ -18,6 +19,10 @@ As the domain data of a registry is an important information, the REST server sh
   - [Scan domain](#scan-domain-put)
 - [URI /domains](#domains)
   - [Retrieve domains](#retrieve-domains-get)
+- [URI /scan/current](#scancurrent)
+  - [Retrieve scan](#retrieve-scan-get)
+- [URI /scans](#scans)
+  - [Retrieve scans](#retrieve-scans-get)
 
 ## Request domain object
 
@@ -184,6 +189,33 @@ You are not going to see DNSKEYs in the response, because they were all converte
 Each domain object can be linked to other resources, so in the response you will also receive a list of links for each domain. A link is represented by the field **types** that stores all possible types that point for the same URL, and by the field **href** that stores the URL. The possible types of a link can be found in the [IANA link relations XML](http://www.iana.org/assignments/link-relations/link-relations.xml).
 
 This links are really useful when you receive a list of domains and want to retrieve information from one of them. Using links will guarantee that your client application will always use the last APIs.
+
+## Response scan object
+
+The scan object stores the result information from a executed scan or the details from a scan that is running or is going to run. It stores statistics information and necessary data to identify the scan progress. The scan object has the following structure:
+
+```json
+{
+  "status": "EXECUTED",
+  "startedAt": "2014-02-10T13:38:01.2348830-02:00",
+  "finishedAt": "2014-02-10T14:12:58.8256592-02:00",
+  "domainsToBeScanned": 0,
+  "domainsScanned": 3375423,
+  "domainsWithDNSSECScanned": 753976,
+  "nameserverStatistics": {
+    "OK": 3275423,
+    "TIMEOUT": 100000
+  },
+  "dsStatistics": {
+    "OK": 653976,
+    "EXPSIG": 100000
+  },
+  "links": {
+    "types": [ "self" ],
+    "href": "/scan/2014-02-10T13:38:01.2348830-02:00"
+  }
+}
+```
 
 ## Response message object
 
