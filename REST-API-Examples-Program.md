@@ -84,6 +84,23 @@ func main() {
 			body:   "",
 		},
 		{
+			url:    "https://localhost:4443/domain/br./verification",
+			method: "PUT",
+			body: `{
+  "nameservers": [
+    {
+      "host": "a.dns.br.",
+      "ipv4": "200.160.0.10",
+      "ipv6": "2001:12ff::10"
+    },
+    {
+      "host": "b.dns.br.",
+      "ipv4": "200.189.41.10"
+    }
+  ]
+}`,
+		},
+		{
 			url:    "https://localhost:4443/domain/example1.com.br.",
 			method: "PUT",
 			body: `{
@@ -132,6 +149,16 @@ func main() {
 		{
 			url:    "https://localhost:4443/domain/example2.com.br.",
 			method: "DELETE",
+			body:   "",
+		},
+		{
+			url:    "https://localhost:4443/scan/current",
+			method: "GET",
+			body:   "",
+		},
+		{
+			url:    "https://localhost:4443/scans/",
+			method: "GET",
 			body:   "",
 		},
 	}
