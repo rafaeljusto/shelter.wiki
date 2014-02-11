@@ -197,9 +197,9 @@ The scan object stores the result information from a executed scan or the detail
 ```json
 {
   "status": "EXECUTED",
-  "startedAt": "2014-02-10T13:38:01.2348830-02:00",
-  "finishedAt": "2014-02-10T14:12:58.8256592-02:00",
-  "domainsToBeScanned": 0,
+  "startedAt": "2014-02-10T13:38:01-02:00",
+  "finishedAt": "2014-02-10T14:12:58-02:00",
+  "domainsToBeScanned": 3375423,
   "domainsScanned": 3375423,
   "domainsWithDNSSECScanned": 753976,
   "nameserverStatistics": {
@@ -212,10 +212,54 @@ The scan object stores the result information from a executed scan or the detail
   },
   "links": {
     "types": [ "self" ],
-    "href": "/scan/2014-02-10T13:38:01.2348830-02:00"
+    "href": "/scan/2014-02-10T13:38:01-02:00"
   }
 }
 ```
+
+### Status
+
+Text field created to store the current status of the scan. Possible values are listed bellow.
+
+| Status             | Description                                   |
+|--------------------|-----------------------------------------------|
+| WAITINGEXECUTION   | Scan did not started yet                      |
+| LOADINGDATA        | Loading domains that are going to be scanned  |
+| RUNNING            | Checking domains                              |
+| EXECUTED           | Scan finished                                 |
+| EXECUTEDWITHERRORS | Scan finished with errors, check the log file |
+
+### StartedAt
+
+Date and time that the scan started. This field is also used to identify the scan, so you will need it to retrieve a specific scan. The format of this date and time field follows the RFC3339. When retrieving a scan using the start date, you need to be really precise or the date is not going to be found in the system.
+
+### FinishedAt
+
+Date and time that the scan finished their job. The format of this date and time field follows the RFC3339.
+
+### DomainsToBeScanned
+
+Number of domains loaded and ready to be scanned. This field is great while the scan is being executed, so you can estimate the progress of the scan and foresee a possible finish time.
+
+### DomainsScanned
+
+Number of domains already scanned. As with the field domainsToBeScanned, this field can be used to detect the progress of the scan, and later generate reports about the number of domains scanned.
+
+### DomainsWithDNSSECScanned
+
+Number of domains that had DS records and were verified by the DNSSEC policies. This field can be used for reports to generate statistics.
+
+### NameserverStatistics
+
+Count the number of occurrences of a specific nameserver status during the scan execution. This data is only available after the scan is executed. The possible status are described in the section [Response domain object](#response-domain-object) - Nameservers.
+
+### DSStatistics
+
+Count the number of occurrences of a specific DS status during the scan execution. This data is only available after the scan is executed. The possible status are described in the section [Response domain object](#response-domain-object) - DSSet.
+
+### Links
+
+Each scan object can be linked to other resources, so in the response you will also receive a list of links for each scan. A link is represented by the field **types** that stores all possible types that point for the same URL, and by the field **href** that stores the URL. The possible types of a link can be found in the [IANA link relations XML](http://www.iana.org/assignments/link-relations/link-relations.xml).
 
 ## Response message object
 
