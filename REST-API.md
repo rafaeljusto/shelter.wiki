@@ -199,7 +199,7 @@ The scan object stores the result information from a executed scan or the detail
   "status": "EXECUTED",
   "startedAt": "2014-02-10T13:38:01-02:00",
   "finishedAt": "2014-02-10T14:12:58-02:00",
-  "domainsToBeScanned": 3375423,
+  "domainsToBeScanned": 0,
   "domainsScanned": 3375423,
   "domainsWithDNSSECScanned": 753976,
   "nameserverStatistics": {
@@ -212,7 +212,7 @@ The scan object stores the result information from a executed scan or the detail
   },
   "links": {
     "types": [ "self" ],
-    "href": "/scan/2014-02-10T13:38:01-02:00"
+    "href": "/scan/2014-02-10T13:38:01.1234-02:00"
   }
 }
 ```
@@ -231,7 +231,7 @@ Text field created to store the current status of the scan. Possible values are 
 
 ### StartedAt
 
-Date and time that the scan started. This field is also used to identify the scan, so you will need it to retrieve a specific scan. The format of this date and time field follows the RFC3339. When retrieving a scan using the start date, you need to be really precise or the date is not going to be found in the system.
+Date and time that the scan started. The format of this date and time field follows the RFC3339. When retrieving a scan, the startedAt field with milliseconds is used to identify it.
 
 ### FinishedAt
 
