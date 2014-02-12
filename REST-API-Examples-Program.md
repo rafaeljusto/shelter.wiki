@@ -20,9 +20,10 @@ import (
 
 func main() {
 	data := []struct {
-		url    string
-		method string
-		body   string
+		prepare func()
+		url     string
+		method  string
+		body    string
 	}{
 		{
 			url:    "https://localhost:4443/domain/example.com.br.",
@@ -142,16 +143,10 @@ func main() {
 			body:   "",
 		},
 		{
-			url:    "https://localhost:4443/domain/example1.com.br.",
-			method: "DELETE",
-			body:   "",
-		},
-		{
-			url:    "https://localhost:4443/domain/example2.com.br.",
-			method: "DELETE",
-			body:   "",
-		},
-		{
+			prepare: func() {
+				fmt.Println("Waiting the scan job to run once...")
+				time.Sleep(120 * time.Second)
+			},
 			url:    "https://localhost:4443/scan/current",
 			method: "GET",
 			body:   "",
@@ -161,9 +156,23 @@ func main() {
 			method: "GET",
 			body:   "",
 		},
+		{
+			url:    "https://localhost:4443/domain/example1.com.br.",
+			method: "DELETE",
+			body:   "",
+		},
+		{
+			url:    "https://localhost:4443/domain/example2.com.br.",
+			method: "DELETE",
+			body:   "",
+		},
 	}
 
 	for _, item := range data {
+		if item.prepare != nil {
+			item.prepare()
+		}
+
 		var request *http.Request
 		var err error
 
