@@ -197,8 +197,8 @@ The scan object stores the result information from a executed scan or the detail
 ```json
 {
   "status": "EXECUTED",
-  "startedAt": "2014-02-10T13:38:01-02:00",
-  "finishedAt": "2014-02-10T14:12:58-02:00",
+  "startedAt": "2014-02-10T13:38:01.1234-02:00",
+  "finishedAt": "2014-02-10T14:12:58.1234-02:00",
   "domainsToBeScanned": 0,
   "domainsScanned": 3375423,
   "domainsWithDNSSECScanned": 753976,
@@ -231,11 +231,11 @@ Text field created to store the current status of the scan. Possible values are 
 
 ### StartedAt
 
-Date and time that the scan started. The format of this date and time field follows the RFC3339. When retrieving a scan, the startedAt field with milliseconds is used to identify it.
+Date and time that the scan started. The format of this date and time field follows the [RFC 3339](http://tools.ietf.org/search/rfc3339) with milliseconds. When retrieving a scan, the startedAt field with milliseconds is used to identify it.
 
 ### FinishedAt
 
-Date and time that the scan finished their job. The format of this date and time field follows the RFC3339.
+Date and time that the scan finished their job. The format of this date and time field follows the [RFC 3339](http://tools.ietf.org/search/rfc3339) with milliseconds.
 
 ### DomainsToBeScanned
 
