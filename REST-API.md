@@ -198,7 +198,7 @@ The scan object stores the result information from a executed scan or the detail
 {
   "status": "EXECUTED",
   "startedAt": "2014-02-10T13:38:01.1234-02:00",
-  "finishedAt": "2014-02-10T14:12:58.1234-02:00",
+  "finishedAt": "2014-02-10T14:12:58.7890-02:00",
   "domainsToBeScanned": 0,
   "domainsScanned": 3375423,
   "domainsWithDNSSECScanned": 753976,
