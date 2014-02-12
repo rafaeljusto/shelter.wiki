@@ -197,6 +197,7 @@ The scan object stores the result information from a executed scan or the detail
 ```json
 {
   "status": "EXECUTED",
+  "scheduledAt": "0001-01-01T00:00:00Z",
   "startedAt": "2014-02-10T13:38:01.1234-02:00",
   "finishedAt": "2014-02-10T14:12:58.7890-02:00",
   "domainsToBeScanned": 0,
@@ -229,17 +230,21 @@ Text field created to store the current status of the scan. Possible values are 
 | EXECUTED           | Scan finished                                 |
 | EXECUTEDWITHERRORS | Scan finished with errors, check the log file |
 
+### ScheduledAt
+
+Date and time that the scan will be probably executed, probably because the scheduler doesn't run always at the moment that the scan job should run. This field should be analyzed only if you are checking the current scan, otherwise you should check **startedAt** to determinate the real start date. The format of this date and time field follows the [RFC 3339](http://tools.ietf.org/search/rfc3339) with milliseconds.
+
 ### StartedAt
 
-Date and time that the scan started. The format of this date and time field follows the [RFC 3339](http://tools.ietf.org/search/rfc3339) with milliseconds. When retrieving a scan, the startedAt field with milliseconds is used to identify it.
+Date and time that the scan started. The format of this date and time field follows the [RFC 3339](http://tools.ietf.org/search/rfc3339) with milliseconds. When retrieving a scan, the **startedAt** field with milliseconds is used to identify it.
 
 ### FinishedAt
 
-Date and time that the scan finished their job. The format of this date and time field follows the [RFC 3339](http://tools.ietf.org/search/rfc3339) with milliseconds.
+Date and time that the scan finished their job. The format of this date and time field follows the [RFC 3339](http://tools.ietf.org/search/rfc3339) with milliseconds. When analyzing the current scan this field should not be verified.
 
 ### DomainsToBeScanned
 
-Number of domains loaded and ready to be scanned. This field is great while the scan is being executed, so you can estimate the progress of the scan and foresee a possible finish time.
+Number of domains loaded and ready to be scanned. This field is great while the scan is being executed, so you can estimate the progress of the scan and foresee a finish time. For the other scans this field should be ignored.
 
 ### DomainsScanned
 
