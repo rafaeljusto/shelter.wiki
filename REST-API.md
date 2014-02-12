@@ -617,11 +617,11 @@ REST server can return for this service one of the HTTP status listed bellow.
 | HTTP Status                 | Description |
 |-----------------------------|-------------|
 | 200 (OK)                    | Success HTTP status code |
-| 304 (Not Modified)          | When the condition of "If-Modified-Since" HTTP header is not satisfied |
+| 304 (Not Modified)          | When the condition of "If-Modified-Since" or "If-None-Match" HTTP headers are not satisfied |
 | 400 (Bad Request)           | Something wrong with the input data, check the message in the body for more details |
 | 403 (Forbidden)             | You are not allowed to access this server. Check the IP whitelist |
 | 404 (Not Found)             | Domain object not found in the Shelter system |
-| 412 (Precondition Failed)   | When the condition of "If-Unmodified-Since", "If-Match" or "If-None-Match" HTTP headers are not satisfied |
+| 412 (Precondition Failed)   | When the condition of "If-Unmodified-Since" or "If-Match" HTTP headers are not satisfied |
 | 500 (Internal Server Error) | Something went wrong in the server. If the error persists check the server log file |
 
 Example:
@@ -697,11 +697,11 @@ REST server can return for this service one of the HTTP status listed bellow.
 | HTTP Status                 | Description |
 |-----------------------------|-------------|
 | 200 (OK)                    | Success HTTP status code |
-| 304 (Not Modified)          | When the condition of "If-Modified-Since" HTTP header is not satisfied |
+| 304 (Not Modified)          | When the condition of "If-Modified-Since" or "If-None-Match" HTTP headers are not satisfied |
 | 400 (Bad Request)           | Something wrong with the input data |
 | 403 (Forbidden)             | You are not allowed to access this server. Check the IP whitelist |
 | 404 (Not Found)             | Domain object not found in the Shelter system |
-| 412 (Precondition Failed)   | When the condition of "If-Unmodified-Since", "If-Match" or "If-None-Match" HTTP headers are not satisfied |
+| 412 (Precondition Failed)   | When the condition of "If-Unmodified-Since" or "If-Match" HTTP headers are not satisfied |
 | 500 (Internal Server Error) | Something went wrong in the server. If the error persists check the server log file |
 
 Example
@@ -1035,11 +1035,11 @@ REST server can return for this service one of the HTTP status listed bellow.
 | HTTP Status                 | Description |
 |-----------------------------|-------------|
 | 200 (OK)                    | Success HTTP status code |
-| 304 (Not Modified)          | When the condition of "If-Modified-Since" HTTP header is not satisfied |
+| 304 (Not Modified)          | When the condition of "If-Modified-Since" or "If-None-Match" HTTP headers are not satisfied |
 | 400 (Bad Request)           | Something wrong with the input data, check the message in the body for more details |
 | 403 (Forbidden)             | You are not allowed to access this server. Check the IP whitelist |
-| 404 (Not Found)             | Domain object not found in the Shelter system |
-| 412 (Precondition Failed)   | When the condition of "If-Unmodified-Since", "If-Match" or "If-None-Match" HTTP headers are not satisfied |
+| 404 (Not Found)             | Scan object not found in the Shelter system |
+| 412 (Precondition Failed)   | When the condition of "If-Unmodified-Since" or "If-Match" HTTP headers are not satisfied |
 | 500 (Internal Server Error) | Something went wrong in the server. If the error persists check the server log file |
 
 Example:
