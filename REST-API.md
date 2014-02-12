@@ -20,7 +20,7 @@ As the domain data of a registry is an important information, the REST server sh
 - [URI /domains](#domains)
   - [Retrieve domains](#retrieve-domains-get)
 - [URI /scan/current](#scancurrent)
-  - [Retrieve scan](#retrieve-scan-get)
+  - [Retrieve current scan](#retrieve-current-scan-get)
 - [URI /scans](#scans)
   - [Retrieve scans](#retrieve-scans-get)
 
@@ -456,15 +456,15 @@ The REST API allows creating, updating and deleting a domain from the Shelter sy
 Example:
 ```http
 PUT /domain/example.com.br. HTTP/1.1
-Accept-Encoding: gzip
-Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
+Accept-Encoding: gzip
 Accept-Language: en-us
-Authorization: shelter key01:+Pv4Fbn0XQ4SxrdUXD/uBNFjXHY=
+Accept: application/vnd.shelter+json
+Authorization: shelter key01:EYYIVxLL/vyrGvYtqbsjhWWjIq4=
 Content-Length: 384
 Content-Md5: KbKz608cFomq5zbyR4pu0g==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Sat, 25 Jan 2014 14:37:56 BRST
+Date: Wed, 12 Feb 2014 08:52:54 BRST
 Host: localhost:4443
 User-Agent: Go 1.1 package http
 ```
@@ -511,15 +511,16 @@ REST server can return for this service one of the HTTP status listed bellow.
 Example:
 ```http
 HTTP/1.1 201 Created
-Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
+Accept-Encoding: gzip
 Accept-Language: en-us,pt-br
+Accept: application/vnd.shelter+json
 Content-Language: en-us
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Sat, 25 Jan 2014 16:37:56 UTC
+Date: Wed, 12 Feb 2014 10:52:54 UTC
 Etag: 1
-Last-Modified: Sat, 25 Jan 2014 16:37:56 UTC
+Last-Modified: Wed, 12 Feb 2014 10:52:54 UTC
 Location: /domain/example.com.br.
 ```
 ## Update domain (PUT)
@@ -531,15 +532,15 @@ This action will overwrite the object persisted on the Shelter system. If you do
 Example:
 ```http
 PUT /domain/example.com.br. HTTP/1.1
-Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
 Accept-Encoding: gzip
 Accept-Language: en-us
-Authorization: shelter key01:mCk8edyj4xVWzw34B2jKN6tPvX0=
+Accept: application/vnd.shelter+json
+Authorization: shelter key01:xZ1keAh61iiL+cwvqhmExyuVj+Q=
 Content-Length: 227
 Content-Md5: ua5sEOAEHK0AyTEWUQJyCg==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Sat, 25 Jan 2014 14:37:56 BRST
+Date: Wed, 12 Feb 2014 08:52:54 BRST
 Host: localhost:4443
 User-Agent: Go 1.1 package http
 ```
@@ -578,15 +579,16 @@ REST server can return for this service one of the HTTP status listed bellow.
 Example:
 ```http
 HTTP/1.1 204 No Content
-Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
+Accept-Encoding: gzip
 Accept-Language: en-us,pt-br
+Accept: application/vnd.shelter+json
 Content-Language: en-us
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Sat, 25 Jan 2014 16:37:56 UTC
+Date: Wed, 12 Feb 2014 10:52:54 UTC
 Etag: 2
-Last-Modified: Sat, 25 Jan 2014 16:37:56 UTC
+Last-Modified: Wed, 12 Feb 2014 10:52:54 UTC
 ```
 
 ## Retrieve domain (GET)
@@ -596,14 +598,14 @@ Last-Modified: Sat, 25 Jan 2014 16:37:56 UTC
 Example:
 ```http
 GET /domain/example.com.br. HTTP/1.1
-Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
 Accept-Encoding: gzip
 Accept-Language: en-us
-Authorization: shelter key01:RqfJz7tfe+d63LMbYggoXI5vG/0=
+Accept: application/vnd.shelter+json
+Authorization: shelter key01:b5etISa9r6lR9fvtFHOjofYHJk0=
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Sat, 25 Jan 2014 14:37:56 BRST
+Date: Wed, 12 Feb 2014 08:52:54 BRST
 Host: localhost:4443
 User-Agent: Go 1.1 package http
 ```
@@ -625,16 +627,17 @@ REST server can return for this service one of the HTTP status listed bellow.
 Example:
 ```http
 HTTP/1.1 200 OK
-Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
+Accept-Encoding: gzip
 Accept-Language: en-us,pt-br
+Accept: application/vnd.shelter+json
 Content-Language: en-us
 Content-Length: 432
 Content-Md5: rBwJtXF/GIWrk4IbZS3N4A==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Sat, 25 Jan 2014 16:37:56 UTC
+Date: Wed, 12 Feb 2014 10:52:54 UTC
 Etag: 2
-Last-Modified: Sat, 25 Jan 2014 14:37:56 BRST
+Last-Modified: Wed, 12 Feb 2014 08:52:54 BRST
 ```
 
 ```json
@@ -676,13 +679,13 @@ Last-Modified: Sat, 25 Jan 2014 14:37:56 BRST
 Example:
 ```http
 HEAD /domain/example.com.br. HTTP/1.1
-Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
 Accept-Language: en-us
-Authorization: shelter key01:fwlgfmuAr/rH6pKeyCLvwEOP6fw=
+Accept: application/vnd.shelter+json
+Authorization: shelter key01:zbUZZI1msp6Vn1rwAnkHASOzdGo=
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Sat, 25 Jan 2014 14:37:56 BRST
+Date: Wed, 12 Feb 2014 08:52:54 BRST
 Host: localhost:4443
 User-Agent: Go 1.1 package http
 ```
@@ -704,16 +707,17 @@ REST server can return for this service one of the HTTP status listed bellow.
 Example
 ```http
 HTTP/1.1 200 OK
-Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
+Accept-Encoding: gzip
 Accept-Language: en-us,pt-br
+Accept: application/vnd.shelter+json
 Content-Language: en-us
 Content-Length: 432
 Content-Md5: rBwJtXF/GIWrk4IbZS3N4A==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Sat, 25 Jan 2014 16:37:56 UTC
+Date: Wed, 12 Feb 2014 10:52:54 UTC
 Etag: 2
-Last-Modified: Sat, 25 Jan 2014 14:37:56 BRST
+Last-Modified: Wed, 12 Feb 2014 08:52:54 BRST
 ```
 
 ## Remove domain (DELETE)
@@ -723,14 +727,14 @@ Last-Modified: Sat, 25 Jan 2014 14:37:56 BRST
 Example:
 ```http
 DELETE /domain/example.com.br. HTTP/1.1
-Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
 Accept-Encoding: gzip
 Accept-Language: en-us
-Authorization: shelter key01:m7nAWF3R3XAXd+Wcs1saljfP2pM=
+Accept: application/vnd.shelter+json
+Authorization: shelter key01:DHcy5cTiBXeAtn9iZGaGT4PhA/U=
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Sat, 25 Jan 2014 14:37:56 BRST
+Date: Wed, 12 Feb 2014 08:52:54 BRST
 Host: localhost:4443
 User-Agent: Go 1.1 package http
 ```
@@ -752,13 +756,14 @@ REST server can return for this service one of the HTTP status listed bellow.
 Example:
 ```http
 HTTP/1.1 204 No Content
-Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
+Accept-Encoding: gzip
 Accept-Language: en-us,pt-br
+Accept: application/vnd.shelter+json
 Content-Language: en-us
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Sat, 25 Jan 2014 16:37:56 UTC
+Date: Wed, 12 Feb 2014 10:52:54 UTC
 ```
 
 # /domain/{FQDN}/verification
@@ -772,15 +777,15 @@ This service doesn't support caching HTTP headers for now (If-Modified-Since, If
 Example:
 ```http
 PUT /domain/br./verification HTTP/1.1
-Accept-Encoding: gzip
-Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
+Accept-Encoding: gzip
 Accept-Language: en-us
-Authorization: shelter key01:+Pv4Fbn0XQ4SxrdUXD/uBNFjXHY=
-Content-Length: 384
-Content-Md5: KbKz608cFomq5zbyR4pu0g==
+Accept: application/vnd.shelter+json
+Authorization: shelter key01:VjrL43E/2mee63VxlcFdLthaFuE=
+Content-Length: 195
+Content-Md5: Cdjnv/b0Re8VYJZ3Qbb0pA==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Sat, 25 Jan 2014 14:37:56 BRST
+Date: Wed, 12 Feb 2014 08:52:54 BRST
 Host: localhost:4443
 User-Agent: Go 1.1 package http
 ```
@@ -815,16 +820,15 @@ REST server can return for this service one of the HTTP status listed bellow.
 Example:
 ```http
 HTTP/1.1 200 OK
-Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
+Accept-Encoding: gzip
 Accept-Language: en-us,pt-br
+Accept: application/vnd.shelter+json
 Content-Language: en-us
-Content-Length: 432
-Content-Md5: rBwJtXF/GIWrk4IbZS3N4A==
+Content-Length: 0
+Content-Md5: E9BAJTry2tYZVXi/uSI7WQ==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Sat, 25 Jan 2014 16:37:56 UTC
-Etag: 2
-Last-Modified: Sat, 25 Jan 2014 14:37:56 BRST
+Date: Wed, 12 Feb 2014 10:52:54 UTC
 ```
 
 ```json
@@ -836,15 +840,15 @@ Last-Modified: Sat, 25 Jan 2014 14:37:56 BRST
    "ipv4": "200.160.0.10",
    "ipv6": "2001:12ff::10",
    "lastStatus": "OK",
-   "lastCheckAt": "0001-01-01T00:00:00Z",
-   "lastOKAt": "0001-01-01T00:00:00Z"
+   "lastCheckAt": "2014-02-12T08:52:54.538648665-02:00",
+   "lastOKAt": "2014-02-12T08:52:54.538648665-02:00"
   },
   {
    "host": "b.dns.br.",
    "ipv4": "200.189.41.10",
    "lastStatus": "OK",
-   "lastCheckAt": "0001-01-01T00:00:00Z",
-   "lastOKAt": "0001-01-01T00:00:00Z"
+   "lastCheckAt": "2014-02-12T08:52:54.546578881-02:00",
+   "lastOKAt": "2014-02-12T08:52:54.546578881-02:00"
   }
  ],
  "links": [
@@ -852,7 +856,7 @@ Last-Modified: Sat, 25 Jan 2014 14:37:56 BRST
    "types": [
     "self"
    ],
-   "href": "/domain/example.com.br."
+   "href": "/domain/br."
   }
  ]
 }
@@ -881,14 +885,14 @@ When no filter is given, the system will define default values for the paginatio
 Example:
 ```http
 GET /domains HTTP/1.1
-Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
 Accept-Encoding: gzip
 Accept-Language: en-us
-Authorization: shelter key01:C5ke68DATnRo/5AYmtX8S2kBcAc=
+Accept: application/vnd.shelter+json
+Authorization: shelter key01:DK6MXQF3JdHaVIvQx9Gi2gM9F2c=
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Sat, 25 Jan 2014 14:37:56 BRST
+Date: Wed, 12 Feb 2014 08:52:54 BRST
 Host: localhost:4443
 User-Agent: Go 1.1 package http
 ```
@@ -909,14 +913,15 @@ REST server can return for this service one of the HTTP status listed bellow.
 Example:
 ```http
 HTTP/1.1 200 OK
-Accept: application/vnd.shelter+json
 Accept-Charset: utf-8
+Accept-Encoding: gzip
 Accept-Language: en-us,pt-br
+Accept: application/vnd.shelter+json
 Content-Language: en-us
 Content-Length: 1125
 Content-Md5: xtCV5dIDHUfxknUSyPBUlQ==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Sat, 25 Jan 2014 16:37:56 UTC
+Date: Wed, 12 Feb 2014 10:52:54 UTC
 ```
 
 ```json
@@ -990,13 +995,175 @@ Date: Sat, 25 Jan 2014 16:37:56 UTC
    "types": [
     "first"
    ],
-   "href": "/domains/?pagesize=20&page=1&orderby=fqdn:asc"
+   "href": "/domains/?pagesize=20\u0026page=1\u0026orderby=fqdn:asc"
   },
   {
    "types": [
     "last"
    ],
-   "href": "/domains/?pagesize=20&page=1&orderby=fqdn:asc"
+   "href": "/domains/?pagesize=20\u0026page=1\u0026orderby=fqdn:asc"
+  }
+ ]
+}
+```
+
+# /scan/current
+
+## Retrieve current scan (GET)
+
+### Request
+
+Example
+```http
+GET /scan/current HTTP/1.1
+Accept-Charset: utf-8
+Accept-Encoding: gzip
+Accept-Language: en-us
+Accept: application/vnd.shelter+json
+Authorization: shelter key01:Bo/cl6kbYDubVQEo+zDfMNhQO0U=
+Content-Length: 0
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Wed, 12 Feb 2014 08:54:54 BRST
+Host: localhost:4443
+User-Agent: Go 1.1 package http
+```
+
+### Response
+
+Example:
+```http
+HTTP/1.1 200 OK
+Accept-Charset: utf-8
+Accept-Encoding: gzip
+Accept-Language: en-us,pt-br
+Accept: application/vnd.shelter+json
+Content-Language: en-us
+Content-Length: 228
+Content-Md5: CRPScOjrB1cNYHXPxq7RAw==
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Wed, 12 Feb 2014 10:54:54 UTC
+```
+
+```json
+{
+ "status": "WAITINGEXECUTION",
+ "scheduledAt": "2014-02-13T08:00:00Z",
+ "startedAt": "0001-01-01T00:00:00Z",
+ "finishedAt": "0001-01-01T00:00:00Z",
+ "links": [
+  {
+   "types": [
+    "self"
+   ],
+   "href": "/scan/current"
+  },
+  {
+   "types": [
+    "archives"
+   ],
+   "href": "/scans"
+  }
+ ]
+}
+```
+
+# /scans
+
+## Retrieve scans (GET)
+
+### Request
+
+Retrieve the list of scans stored in the Shelter system could be a problem over the time, because the number of scans will always increase. For that reason this service allows filters to create a pagination of the result set. The possible filter values are:
+
+* **pagesize**: Number of items that are going to be shown in one page
+* **page**: Defines the current page that you want to show
+* **orderby**: Order by a specific field and define the direction of the sort. The format used must be ```<field1>:<direction1>@<field2>:<direction2>@...@<fieldN>:<directionN>```, where **field** can be for now **startedat**, **domainsscanned** or **domainswithdnssecscanned**, and the **direction** can be **asc** for ascending or **desc** for descending.
+
+For example, if I want to show the second page of the result set with 20 items per page, ordering by the number of domains with DNSSEC in descending direction, it will be:
+
+```
+/scans?pagesize=20&page=2&orderby=domainswithdnssecscanned:desc
+```
+
+When no filter is given, the system will define default values for the pagination. In any case the system will return all the result set automatically, but you can set a page size bigger enough to return in only one page (at your own risk). This service doesn't support caching HTTP headers for now (If-Modified-Since, If-Unmodified-Since, If-Match or If-None-Match).
+
+Example:
+```http
+GET /scans/ HTTP/1.1
+Accept-Charset: utf-8
+Accept-Encoding: gzip
+Accept-Language: en-us
+Accept: application/vnd.shelter+json
+Authorization: shelter key01:vEdfW/SiHRshIemRp85EofqX7EU=
+Content-Length: 0
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Wed, 12 Feb 2014 08:54:54 BRST
+Host: localhost:4443
+User-Agent: Go 1.1 package http
+```
+
+### Response
+
+In the response, with the list of scan objects, you will also receive some information about the pagination used for the returned result set. Beyond the filters we described above, the server will return the **numberOfPages**, that was calculated using the total number of items divided by the page size, and the **numberOfItems** that is the number of scans in the result set. You will also see in the end of the response **links** to make it easy to navigate automatically on the pagination.
+
+Example:
+```http
+HTTP/1.1 200 OK
+Accept-Charset: utf-8
+Accept-Encoding: gzip
+Accept-Language: en-us,pt-br
+Accept: application/vnd.shelter+json
+Content-Language: en-us
+Content-Length: 577
+Content-Md5: w29PxaHIl4jLq7PKqhoHTQ==
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Wed, 12 Feb 2014 10:54:54 UTC
+```
+
+```json
+{
+ "page": 1,
+ "pageSize": 20,
+ "numberOfPages": 1,
+ "numberOfItems": 1,
+ "scans": [
+  {
+   "status": "EXECUTED",
+   "scheduledAt": "0001-01-01T00:00:00Z",
+   "startedAt": "2014-02-12T08:53:52.83-02:00",
+   "finishedAt": "2014-02-12T08:53:58.835-02:00",
+   "domainsScanned": 2,
+   "nameserverStatistics": {
+    "TIMEOUT": 4
+   },
+   "links": [
+    {
+     "types": [
+      "self"
+     ],
+     "href": "/scan/2014-02-12T08:53:52.83-02:00"
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "types": [
+    "current"
+   ],
+   "href": "/scans/current"
+  },
+  {
+   "types": [
+    "first"
+   ],
+   "href": "/scans/?pagesize=20\u0026page=1\u0026orderby=startedat:asc"
+  },
+  {
+   "types": [
+    "last"
+   ],
+   "href": "/scans/?pagesize=20\u0026page=1\u0026orderby=startedat:asc"
   }
  ]
 }
