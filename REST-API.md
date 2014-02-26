@@ -45,7 +45,11 @@ Now let's talk about the main object that will be exchanged between you and the 
     { "flags": 256, "algorithm": 8, "publicKey": "AwEAAblaEaap" },
     ...
   ],
-  "owners": [ "contact1@email.com.br.", "contact2@email.com.br." ]
+  "owners": [
+    { "email": "contact1@email.com.br.", "language": "pt-BR" },
+    { "email": "contact2@email.com.br.", "language": "en-US" },
+    ...
+  ]
 }
 ```
 
@@ -76,7 +80,7 @@ The algorithm field is the same as for the DS related, you can check the possibl
 
 ### Owners
 
-The last group of the domain object is only a list of e-mails that are going to be alerted everytime that we found any configuration problem in the domain. For more information of how to configure the alert messages please check the section XXXXXXX [[TODO]].
+The last group of the domain object is a list of pairs of e-mails and languages that will be used to to alert the domain' owner everytime that we found any configuration problem in the domain using the owner's desired language. The language must be a valid language from [IANA language subtag registry](http://www.iana.org/assignments/language-subtag-registry/language-subtag-registry). For more information of how to configure the alert messages please check the section XXXXXXX [[TODO]].
 
 ## Response domain object
 
@@ -127,7 +131,11 @@ The Shelter system also sends back a domain object for you, but the format is sl
     },
     ...
   ],
-  "owners": [ "contact1@email.com.br.", "contact2@email.com.br." ],
+  "owners": [
+    { "email": "contact1@email.com.br.", "language": "pt-BR" },
+    { "email": "contact2@email.com.br.", "language": "en-US" },
+    ...
+  ],
   "links": [
     { "types": [ "related" ], "href": "/domain/example.com.br." },
     ...
