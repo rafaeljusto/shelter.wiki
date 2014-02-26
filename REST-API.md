@@ -451,7 +451,7 @@ Represents the date that the object was last modified. You can use it to control
 
 Returns the URI of the newly created object, and make it easy to automate your client. This HTTP header is sent only on the object creation. For more details check the [RFC 2616 - 14.30](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.30).
 
-***
+# URIs
 
 The REST API allows creating, updating and deleting a domain from the Shelter system. Bellow you will find the supported URIs. All examples were generated using a Go test program that can be found [here](https://github.com/rafaeljusto/shelter/wiki/REST-API-Examples-Program).
 
