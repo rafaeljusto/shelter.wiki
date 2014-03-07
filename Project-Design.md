@@ -104,3 +104,14 @@ The context component offers many methods to make it easy for the programmer to 
 
 ## Notification
 
+The main objective of this system is help clients to configure correctly the DNS for their domains. For that reason the system periodically alert all domains that had configuration problems detected by the scans. The alert is going to be by e-mail to the owners associated with the domain. The system has multi-language support, so is possible to define a specific language for each owner.
+
+The Shelter system has an error tolerance before alerting the owners about the domain problems, this is necessary to avoid temporary errors that can only confound the domain's owners. The error tolerance algorithm is configurable, as shown bellow.
+
+* Alert nameserver's timeout after X days that the timeout continue occurring
+* Alert nameserver's error after X days that the error continue occurring
+* Alert DS' timeout after X days that the timeout continue occurring
+* Alert DS' error after X days that the error continue occurring
+* Alert DNSSEC's signature (RRSIG) is near expiration before X days of the expiration
+
+The e-mail templates sent to the owners are also configurable using a Go language specific template format to allow an easy way to show the necessary information, more details will be described in the configuration section [[TODO]].
