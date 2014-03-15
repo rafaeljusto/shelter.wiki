@@ -17,6 +17,7 @@ As the domain data of a registry is an important information, the REST server sh
   - [Remove domain](#remove-domain-delete)
 - [URI /domain/{FQDN}/verification](#domainfqdnverification)
   - [Scan domain](#scan-domain-put)
+  - [Query domain](#query-domain-get)
 - [URI /domains](#domains)
   - [Retrieve domains](#retrieve-domains-get)
 - [URI /scan/current](#scancurrent)
@@ -865,6 +866,69 @@ Date: Wed, 12 Feb 2014 10:52:54 UTC
     "self"
    ],
    "href": "/domain/br."
+  }
+ ]
+}
+```
+
+## Query domain (GET)
+
+### Request
+
+This service doesn't support caching HTTP headers for now (If-Modified-Since, If-Unmodified-Since, If-Match or If-None-Match).
+
+Example:
+```http
+GET /domain/br./verification HTTP/1.1
+Accept-Charset: utf-8
+Accept-Encoding: gzip
+Accept-Language: en-us
+Accept: application/vnd.shelter+json
+Authorization: shelter key01:VjrL43E/2mee63VxlcFdLthaFuE=
+Content-Length: 0
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Wed, 12 Feb 2014 08:52:54 BRST
+Host: localhost:4443
+User-Agent: Go 1.1 package http
+```
+
+### Response
+
+REST server can return for this service one of the HTTP status listed bellow.
+
+| HTTP Status                 | Description |
+|-----------------------------|-------------|
+| 200 (OK)                    | Success HTTP status code |
+| 400 (Bad Request)           | Something wrong with the input data, check the message in the body for more details |
+| 403 (Forbidden)             | You are not allowed to access this server. Check the IP whitelist |
+| 500 (Internal Server Error) | Something went wrong in the server. If the error persists check the server log file |
+
+Example:
+```http
+HTTP/1.1 200 OK
+Accept-Charset: utf-8
+Accept-Encoding: gzip
+Accept-Language: en-us,pt-br
+Accept: application/vnd.shelter+json
+Content-Language: en-us
+Content-Length: 0
+Content-Md5: E9BAJTry2tYZVXi/uSI7WQ==
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Wed, 12 Feb 2014 10:52:54 UTC
+```
+
+```json
+{
+ "fqdn": "br.",
+ "nameservers": [
+  {
+   "host": "a.dns.br.",
+   "ipv4": "200.160.0.10",
+   "ipv6": "2001:12ff::10",
+  },
+  {
+   "host": "b.dns.br.",
+   "ipv4": "200.189.41.10",
   }
  ]
 }
