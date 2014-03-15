@@ -102,6 +102,11 @@ func main() {
 }`,
 		},
 		{
+			url:    "https://localhost:4443/domain/rafael.net.br./verification",
+			method: "GET",
+			body:   nil,
+		},
+		{
 			url:    "https://localhost:4443/domain/example1.com.br.",
 			method: "PUT",
 			body: `{
