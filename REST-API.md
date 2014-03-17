@@ -469,11 +469,11 @@ Accept-Charset: utf-8
 Accept-Encoding: gzip
 Accept-Language: en-us
 Accept: application/vnd.shelter+json
-Authorization: shelter key01:EYYIVxLL/vyrGvYtqbsjhWWjIq4=
+Authorization: shelter key01:Gq7lAyreZl7F0ZRArdVgmqlxDdA=
 Content-Length: 384
 Content-Md5: KbKz608cFomq5zbyR4pu0g==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 08:52:54 BRST
+Date: Mon, 17 Mar 2014 09:15:14 BRT
 Host: localhost:4443
 User-Agent: Go 1.1 package http
 ```
@@ -522,14 +522,14 @@ Example:
 HTTP/1.1 201 Created
 Accept-Charset: utf-8
 Accept-Encoding: gzip
-Accept-Language: en-us,pt-br
+Accept-Language: en-US,pt-BR
 Accept: application/vnd.shelter+json
-Content-Language: en-us
+Content-Language: en-US
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 10:52:54 UTC
+Date: Mon, 17 Mar 2014 12:15:14 UTC
 Etag: 1
-Last-Modified: Wed, 12 Feb 2014 10:52:54 UTC
+Last-Modified: Mon, 17 Mar 2014 12:15:14 UTC
 Location: /domain/example.com.br.
 ```
 ## Update domain (PUT)
@@ -545,11 +545,11 @@ Accept-Charset: utf-8
 Accept-Encoding: gzip
 Accept-Language: en-us
 Accept: application/vnd.shelter+json
-Authorization: shelter key01:xZ1keAh61iiL+cwvqhmExyuVj+Q=
+Authorization: shelter key01:DV/Jf/V7dF/3eB9WuzvLkgy105Y=
 Content-Length: 227
 Content-Md5: ua5sEOAEHK0AyTEWUQJyCg==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 08:52:54 BRST
+Date: Mon, 17 Mar 2014 09:15:14 BRT
 Host: localhost:4443
 User-Agent: Go 1.1 package http
 ```
@@ -590,14 +590,14 @@ Example:
 HTTP/1.1 204 No Content
 Accept-Charset: utf-8
 Accept-Encoding: gzip
-Accept-Language: en-us,pt-br
+Accept-Language: en-US,pt-BR
 Accept: application/vnd.shelter+json
-Content-Language: en-us
+Content-Language: en-US
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 10:52:54 UTC
+Date: Mon, 17 Mar 2014 12:15:14 UTC
 Etag: 2
-Last-Modified: Wed, 12 Feb 2014 10:52:54 UTC
+Last-Modified: Mon, 17 Mar 2014 12:15:14 UTC
 ```
 
 ## Retrieve domain (GET)
@@ -611,10 +611,10 @@ Accept-Charset: utf-8
 Accept-Encoding: gzip
 Accept-Language: en-us
 Accept: application/vnd.shelter+json
-Authorization: shelter key01:b5etISa9r6lR9fvtFHOjofYHJk0=
+Authorization: shelter key01:EDVsWrqcPOuVvEbg6wMm6m9fAeA=
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 08:52:54 BRST
+Date: Mon, 17 Mar 2014 09:15:14 BRT
 Host: localhost:4443
 User-Agent: Go 1.1 package http
 ```
@@ -638,15 +638,15 @@ Example:
 HTTP/1.1 200 OK
 Accept-Charset: utf-8
 Accept-Encoding: gzip
-Accept-Language: en-us,pt-br
+Accept-Language: en-US,pt-BR
 Accept: application/vnd.shelter+json
-Content-Language: en-us
+Content-Language: en-US
 Content-Length: 432
 Content-Md5: rBwJtXF/GIWrk4IbZS3N4A==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 10:52:54 UTC
+Date: Mon, 17 Mar 2014 12:15:14 UTC
 Etag: 2
-Last-Modified: Wed, 12 Feb 2014 08:52:54 BRST
+Last-Modified: Mon, 17 Mar 2014 09:15:14 BRT
 ```
 
 ```json
@@ -691,10 +691,10 @@ HEAD /domain/example.com.br. HTTP/1.1
 Accept-Charset: utf-8
 Accept-Language: en-us
 Accept: application/vnd.shelter+json
-Authorization: shelter key01:zbUZZI1msp6Vn1rwAnkHASOzdGo=
+Authorization: shelter key01:r4q8BU1FnEzOXrqVFIZ2jbDhiGI=
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 08:52:54 BRST
+Date: Mon, 17 Mar 2014 09:15:14 BRT
 Host: localhost:4443
 User-Agent: Go 1.1 package http
 ```
@@ -718,15 +718,15 @@ Example
 HTTP/1.1 200 OK
 Accept-Charset: utf-8
 Accept-Encoding: gzip
-Accept-Language: en-us,pt-br
+Accept-Language: en-US,pt-BR
 Accept: application/vnd.shelter+json
-Content-Language: en-us
+Content-Language: en-US
 Content-Length: 432
 Content-Md5: rBwJtXF/GIWrk4IbZS3N4A==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 10:52:54 UTC
+Date: Mon, 17 Mar 2014 12:15:14 UTC
 Etag: 2
-Last-Modified: Wed, 12 Feb 2014 08:52:54 BRST
+Last-Modified: Mon, 17 Mar 2014 09:15:14 BRT
 ```
 
 ## Remove domain (DELETE)
@@ -740,10 +740,10 @@ Accept-Charset: utf-8
 Accept-Encoding: gzip
 Accept-Language: en-us
 Accept: application/vnd.shelter+json
-Authorization: shelter key01:DHcy5cTiBXeAtn9iZGaGT4PhA/U=
+Authorization: shelter key01:pEPc7MA5MxGLqbCOs//cavq3ki4=
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 08:52:54 BRST
+Date: Mon, 17 Mar 2014 09:15:14 BRT
 Host: localhost:4443
 User-Agent: Go 1.1 package http
 ```
@@ -767,17 +767,19 @@ Example:
 HTTP/1.1 204 No Content
 Accept-Charset: utf-8
 Accept-Encoding: gzip
-Accept-Language: en-us,pt-br
+Accept-Language: en-US,pt-BR
 Accept: application/vnd.shelter+json
-Content-Language: en-us
+Content-Language: en-US
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 10:52:54 UTC
+Date: Mon, 17 Mar 2014 12:15:14 UTC
 ```
 
 # /domain/{FQDN}/verification
 
 ## Scan domain (PUT)
+
+This service should be used to verify if a domain is well configured with DNS/DNSSEC on the given nameservers. The domain verification is done synchronously and will return the results on-the-fly. The domain will not be registered in the system database. This should be useful for domain registration forms, to validate the user's inputs before start delegating the domain.
 
 ### Request
 
@@ -790,11 +792,11 @@ Accept-Charset: utf-8
 Accept-Encoding: gzip
 Accept-Language: en-us
 Accept: application/vnd.shelter+json
-Authorization: shelter key01:VjrL43E/2mee63VxlcFdLthaFuE=
+Authorization: shelter key01:RLUwNnBdFUI1XqzoHGV4GTLXTDg=
 Content-Length: 195
 Content-Md5: Cdjnv/b0Re8VYJZ3Qbb0pA==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 08:52:54 BRST
+Date: Mon, 17 Mar 2014 09:15:14 BRT
 Host: localhost:4443
 User-Agent: Go 1.1 package http
 ```
@@ -831,16 +833,27 @@ Example:
 HTTP/1.1 200 OK
 Accept-Charset: utf-8
 Accept-Encoding: gzip
-Accept-Language: en-us,pt-br
+Accept-Language: en-US,pt-BR
 Accept: application/vnd.shelter+json
-Content-Language: en-us
+Content-Language: en-US
 Content-Length: 0
-Content-Md5: E9BAJTry2tYZVXi/uSI7WQ==
+Content-Md5: uyi8KcgDsxdzl7EqSi9sHw==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 10:52:54 UTC
+Date: Mon, 17 Mar 2014 12:15:14 UTC
 ```
 
 ```json
+HTTP/1.1 200 OK
+Accept-Charset: utf-8
+Accept-Encoding: gzip
+Accept-Language: en-US,pt-BR
+Accept: application/vnd.shelter+json
+Content-Language: en-US
+Content-Length: 0
+Content-Md5: uyi8KcgDsxdzl7EqSi9sHw==
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Mon, 17 Mar 2014 12:15:14 UTC
+
 {
  "fqdn": "br.",
  "nameservers": [
@@ -849,23 +862,15 @@ Date: Wed, 12 Feb 2014 10:52:54 UTC
    "ipv4": "200.160.0.10",
    "ipv6": "2001:12ff::10",
    "lastStatus": "OK",
-   "lastCheckAt": "2014-02-12T08:52:54.538648665-02:00",
-   "lastOKAt": "2014-02-12T08:52:54.538648665-02:00"
+   "lastCheckAt": "2014-03-17T09:15:14.52726214-03:00",
+   "lastOKAt": "2014-03-17T09:15:14.52726214-03:00"
   },
   {
    "host": "b.dns.br.",
    "ipv4": "200.189.41.10",
    "lastStatus": "OK",
-   "lastCheckAt": "2014-02-12T08:52:54.546578881-02:00",
-   "lastOKAt": "2014-02-12T08:52:54.546578881-02:00"
-  }
- ],
- "links": [
-  {
-   "types": [
-    "self"
-   ],
-   "href": "/domain/br."
+   "lastCheckAt": "2014-03-17T09:15:14.536097663-03:00",
+   "lastOKAt": "2014-03-17T09:15:14.536097663-03:00"
   }
  ]
 }
@@ -873,21 +878,23 @@ Date: Wed, 12 Feb 2014 10:52:54 UTC
 
 ## Query domain (GET)
 
+This service should be used to retrieve a delegated domain information. The domain will not be registered in the system database.
+
 ### Request
 
 This service doesn't support caching HTTP headers for now (If-Modified-Since, If-Unmodified-Since, If-Match or If-None-Match).
 
 Example:
 ```http
-GET /domain/br./verification HTTP/1.1
+GET /domain/rafael.net.br./verification HTTP/1.1
 Accept-Charset: utf-8
 Accept-Encoding: gzip
 Accept-Language: en-us
 Accept: application/vnd.shelter+json
-Authorization: shelter key01:VjrL43E/2mee63VxlcFdLthaFuE=
+Authorization: shelter key01:9seenKXKMxNZX4feGxWAjKTz6cQ=
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 08:52:54 BRST
+Date: Mon, 17 Mar 2014 09:15:14 BRT
 Host: localhost:4443
 User-Agent: Go 1.1 package http
 ```
@@ -908,27 +915,45 @@ Example:
 HTTP/1.1 200 OK
 Accept-Charset: utf-8
 Accept-Encoding: gzip
-Accept-Language: en-us,pt-br
+Accept-Language: en-US,pt-BR
 Accept: application/vnd.shelter+json
-Content-Language: en-us
-Content-Length: 0
-Content-Md5: E9BAJTry2tYZVXi/uSI7WQ==
+Content-Language: en-US
+Content-Length: 618
+Content-Md5: ujHIUtqkJm71Z+C/g108Kg==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 10:52:54 UTC
+Date: Mon, 17 Mar 2014 12:15:15 UTC
 ```
 
 ```json
 {
- "fqdn": "br.",
+ "fqdn": "rafael.net.br.",
  "nameservers": [
   {
-   "host": "a.dns.br.",
-   "ipv4": "200.160.0.10",
-   "ipv6": "2001:12ff::10",
+   "host": "a.sec.dns.br.",
+   "ipv4": "200.160.0.11",
+   "ipv6": "2001:12ff::11",
+   "lastStatus": "NOTCHECKED",
+   "lastCheckAt": "0001-01-01T00:00:00Z",
+   "lastOKAt": "0001-01-01T00:00:00Z"
   },
   {
-   "host": "b.dns.br.",
-   "ipv4": "200.189.41.10",
+   "host": "b.sec.dns.br.",
+   "ipv4": "200.192.232.11",
+   "lastStatus": "NOTCHECKED",
+   "lastCheckAt": "0001-01-01T00:00:00Z",
+   "lastOKAt": "0001-01-01T00:00:00Z"
+  }
+ ],
+ "dsset": [
+  {
+   "keytag": 26938,
+   "algorithm": 5,
+   "digest": "3e3c2996ed9b5a104639449bf1ef87b2c835b0800d5f1ebb04f5bf40391fd008",
+   "digestType": 2,
+   "expiresAt": "0001-01-01T00:00:00Z",
+   "lastStatus": "NOTCHECKED",
+   "lastCheckAt": "0001-01-01T00:00:00Z",
+   "lastOKAt": "0001-01-01T00:00:00Z"
   }
  ]
 }
@@ -961,10 +986,10 @@ Accept-Charset: utf-8
 Accept-Encoding: gzip
 Accept-Language: en-us
 Accept: application/vnd.shelter+json
-Authorization: shelter key01:DK6MXQF3JdHaVIvQx9Gi2gM9F2c=
+Authorization: shelter key01:RBdyv0ed9jSz70VJjae0JZ+XErM=
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 08:52:54 BRST
+Date: Mon, 17 Mar 2014 09:26:44 BRT
 Host: localhost:4443
 User-Agent: Go 1.1 package http
 ```
@@ -987,13 +1012,13 @@ Example:
 HTTP/1.1 200 OK
 Accept-Charset: utf-8
 Accept-Encoding: gzip
-Accept-Language: en-us,pt-br
+Accept-Language: en-US,pt-BR
 Accept: application/vnd.shelter+json
-Content-Language: en-us
+Content-Language: en-US
 Content-Length: 1125
 Content-Md5: xtCV5dIDHUfxknUSyPBUlQ==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 10:52:54 UTC
+Date: Mon, 17 Mar 2014 12:26:44 UTC
 ```
 
 ```json
@@ -1092,10 +1117,10 @@ Accept-Charset: utf-8
 Accept-Encoding: gzip
 Accept-Language: en-us
 Accept: application/vnd.shelter+json
-Authorization: shelter key01:Bo/cl6kbYDubVQEo+zDfMNhQO0U=
+Authorization: shelter key01:aZy08KCVP14MYMLUy8/8adALWso=
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 08:54:54 BRST
+Date: Mon, 17 Mar 2014 09:28:44 BRT
 Host: localhost:4443
 User-Agent: Go 1.1 package http
 ```
@@ -1119,19 +1144,19 @@ Example:
 HTTP/1.1 200 OK
 Accept-Charset: utf-8
 Accept-Encoding: gzip
-Accept-Language: en-us,pt-br
+Accept-Language: en-US,pt-BR
 Accept: application/vnd.shelter+json
-Content-Language: en-us
+Content-Language: en-US
 Content-Length: 228
-Content-Md5: CRPScOjrB1cNYHXPxq7RAw==
+Content-Md5: 4VSM9ZfnuYbVQyXVQ6iEsQ==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 10:54:54 UTC
+Date: Mon, 17 Mar 2014 12:28:44 UTC
 ```
 
 ```json
 {
  "status": "WAITINGEXECUTION",
- "scheduledAt": "2014-02-13T08:00:00Z",
+ "scheduledAt": "2014-03-18T08:00:00Z",
  "startedAt": "0001-01-01T00:00:00Z",
  "finishedAt": "0001-01-01T00:00:00Z",
  "links": [
@@ -1178,10 +1203,10 @@ Accept-Charset: utf-8
 Accept-Encoding: gzip
 Accept-Language: en-us
 Accept: application/vnd.shelter+json
-Authorization: shelter key01:vEdfW/SiHRshIemRp85EofqX7EU=
+Authorization: shelter key01:I9aY971s8lXK4lPpUCK58k0SiOI=
 Content-Length: 0
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 08:54:54 BRST
+Date: Mon, 17 Mar 2014 09:28:44 BRT
 Host: localhost:4443
 User-Agent: Go 1.1 package http
 ```
@@ -1204,13 +1229,13 @@ Example:
 HTTP/1.1 200 OK
 Accept-Charset: utf-8
 Accept-Encoding: gzip
-Accept-Language: en-us,pt-br
+Accept-Language: en-US,pt-BR
 Accept: application/vnd.shelter+json
-Content-Language: en-us
-Content-Length: 577
-Content-Md5: w29PxaHIl4jLq7PKqhoHTQ==
+Content-Language: en-US
+Content-Length: 579
+Content-Md5: AWHcYTRxtziCB41Yz088Ag==
 Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Wed, 12 Feb 2014 10:54:54 UTC
+Date: Mon, 17 Mar 2014 12:28:44 UTC
 ```
 
 ```json
@@ -1223,8 +1248,8 @@ Date: Wed, 12 Feb 2014 10:54:54 UTC
   {
    "status": "EXECUTED",
    "scheduledAt": "0001-01-01T00:00:00Z",
-   "startedAt": "2014-02-12T08:53:52.83-02:00",
-   "finishedAt": "2014-02-12T08:53:58.835-02:00",
+   "startedAt": "2014-03-17T09:27:27.395-03:00",
+   "finishedAt": "2014-03-17T09:27:33.401-03:00",
    "domainsScanned": 2,
    "nameserverStatistics": {
     "TIMEOUT": 4
@@ -1234,7 +1259,7 @@ Date: Wed, 12 Feb 2014 10:54:54 UTC
      "types": [
       "self"
      ],
-     "href": "/scan/2014-02-12T08:53:52.83-02:00"
+     "href": "/scan/2014-03-17T09:27:27.395-03:00"
     }
    ]
   }
