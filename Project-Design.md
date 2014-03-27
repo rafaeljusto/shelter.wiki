@@ -12,6 +12,7 @@ In the following sections we are going to describe each module.
 - [Scan](#scan)
 - [REST](#rest)
 - [Notification](#notification)
+- [Web Client](#web-client)
 
 ## Scan
 
@@ -115,3 +116,9 @@ The Shelter system has an error tolerance before alerting the owners about the d
 * Alert DNSSEC's signature (RRSIG) is near expiration before X days of the expiration
 
 The e-mail templates sent to the owners are also configurable using a Go language specific template format to allow an easy way to show the necessary information, more details will be described in the configuration section [[TODO]].
+
+## Web Client
+
+To make it easier for a small registry or provider to manage the domains, a built-in web client interface was developed. This client is nothing more than a proxy to the REST server using [HTML5](http://www.w3.org/TR/html5/) and [AngularJS](http://angularjs.org/). As we are using new features from HTML5, only the last versions of the browsers are going to be compatible with the interface.
+
+The web interface has only the basic actions to manage domains in the Shelter system, if the user wants a more sophisticate approach, he should send commands directly to the REST interface.
