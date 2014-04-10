@@ -10,3 +10,4 @@ The idea started at the roundtable "DNSSEC: cooperation for the uptake of region
 2. [Source code API](https://godoc.org/github.com/rafaeljusto/shelter)
 3. [REST API](https://github.com/rafaeljusto/shelter/wiki/REST-API)
 4. [Performance](https://github.com/rafaeljusto/shelter/wiki/Performance)
+5. [Install and configure](https://github.com/rafaeljusto/shelter/wiki/Install-and-configure)
