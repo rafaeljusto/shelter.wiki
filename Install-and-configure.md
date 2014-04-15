@@ -377,44 +377,229 @@ List of IP ranges that are allowed to connect to the REST server, all other will
 
 Store the shared secret keys used by the clients to sign the requests.
 
-  "webClient": {
+## Web Client
+
+Store all necessary information for the web client.
+
+```
     "enabled": true,
+```
+
+Flag to enable or disable the web client module.
+
+```
     "staticPath": "templates/client",
+```
 
-    "tls": {
+Base path where all html static content is found, like index.html, CSS and javascripts.
+
+### tls
+
+TLS store the necessary data to allow an encrypted connection.
+
+```
       "certificatePath": "etc/keys/cert.pem",
+```
+
+X509 certificate (.pem) file.
+
+```
       "privateKeyPath": "etc/keys/key.pem"
-    },
+```
 
-    "listeners": [
-      {
+X509 private key (.pem) file.
+
+### listeners
+
+Addresses that the web client will listen to.
+
+```
         "ip": "0.0.0.0",
+```
+
+IP address that can be IPv4 or IPv6.
+
+```
         "port": 4444,
+```
+
+Port number that will be used.
+
+```
         "tls": true
-      }
-    ]
-  },
+```
 
-  "notification": {
+Flag that indicates if it will use HTTPS or not. All interfaces will use the same TLS certificates.
+
+## notification
+
+Store all notification related variables.
+
+```
     "enabled": true,
+```
+
+Flag to enable or disable the notification module.
+
+```
     "time": "07:00:00 BRT",
+```
+
+Time of the day that you want that the notification to run (e.g. 06:00:00 BRT or 09:00:00 UTC). The notification will not occur exactly in the given time because of the scheduler architecture, it will probably have a delay of some minutes. It is recommended to run the notification after the scan.
+
+```
     "intervalHours": 24,
+```
+
+Number of hours between each notification.
+
+```
     "nameserverErrorAlertDays": 7,
+```
+
+How many days we will wait with a DNS misconfigured nameserver until we notify the domain's owners.
+
+```
     "nameserverTimeoutAlertDays": 30,
+```
+
+How many days we will wait with a unresponsive nameserver until we notify the domain's owners.
+
+```
     "dsErrorAlertDays": 1,
+```
+
+How many days we will wait with a DNSSEC misconfigured nameserver until we notify the domain's owners.
+
+```
     "dsTimeoutAlertDays": 7,
+```
+
+How many days we will wait with a unresponsive nameserver for DNSSEC queries until we notify the domain's owners.
+
+```
     "from": "shelter@example.com.br.",
+```
+
+All notification e-mails are sent with this From.
+
+```
     "templatesPath": "templates/notification",
+```
 
-    "smtpServer": {
+Define the path that has the template files. Each template file must have the filename related to the language that it uses in lowercase (e.g. en-us.tmpl, pt-br.tmpl). The basic structure of each template should be as described bellow. The mail header and the parameters beteween "{{" and "}}" must not be removed, because they are used to build the basic structure of the notification.
+
+```
+{{$domain := .}}
+
+From: {{.From}}
+To: {{.To}}
+Subject: Title
+
+Some introduction message.
+
+{{range $nameserver := $domain.Nameservers}}
+  {{if nsStatusEq $nameserver.LastStatus "TIMEOUT"}}
+    Error description.
+
+  {{else if nsStatusEq $nameserver.LastStatus "NOAA"}}
+    Error description.
+
+  {{else if nsStatusEq $nameserver.LastStatus "UDN"}}
+    Error description.
+
+  {{else if nsStatusEq $nameserver.LastStatus "UH"}}
+    Error description.
+
+  {{else if nsStatusEq $nameserver.LastStatus "SERVFAIL"}}
+    Error description.
+
+  {{else if nsStatusEq $nameserver.LastStatus "QREFUSED"}}
+    Error description.
+
+  {{else if nsStatusEq $nameserver.LastStatus "CREFUSED"}}
+    Error description.
+
+  {{else if nsStatusEq $nameserver.LastStatus "CNAME"}}
+    Error description.
+
+  {{else if nsStatusEq $nameserver.LastStatus "NOTSYNCH"}}
+    Error description.
+
+  {{else if nsStatusEq $nameserver.LastStatus "ERROR"}}
+    Error description.
+
+  {{end}}
+{{end}}
+
+{{range $ds := $domain.DSSet}}
+  {{if dsStatusEq $ds.LastStatus "TIMEOUT"}}
+    Error description.
+
+  {{else if dsStatusEq $ds.LastStatus "NOSIG"}}
+    Error description.
+
+  {{else if dsStatusEq $ds.LastStatus "EXPSIG"}}
+    Error description.
+
+  {{else if dsStatusEq $ds.LastStatus "NOKEY"}}
+    Error description.
+
+  {{else if dsStatusEq $ds.LastStatus "NOSEP"}}
+    Error description.
+
+  {{else if dsStatusEq $ds.LastStatus "SIGERR"}}
+    Error description.
+
+  {{else if dsStatusEq $ds.LastStatus "DNSERR"}}
+    Error description.
+
+  {{else if isNearExpiration $ds}}
+    Error description.
+
+  {{end}}
+{{end}}
+
+Goodbye message.
+```
+
+You can also use other variables in the template file, like {{$nameserver.Host}} or
+{{$ds.Keytag}} to create better user messages for the current scenario.
+
+### SMTP server
+
+Store all necessary information to send notification e-mails using an SMTP server.
+
+```
       "server": "smtp.gmail.com",
-      "port": 587,
+```
 
-      "auth": {
+Name or IP address of the SMTP server.
+
+```
+      "port": 587,
+```
+
+Port of the SMTP server.
+
+#### auth
+
+Authentication information of the SMTP server.
+
+```
         "type": "PLAIN",
+```
+
+Type of authentication, that can be empty, "PLAIN" or "CRAMMD5AUTH".
+
+```
         "username": "user",
+```
+
+Username used for authentication.
+
+```
         "password": "password"
-      }
-    }
-  }
-}
+```
+
+Passowrd used for authentication.
