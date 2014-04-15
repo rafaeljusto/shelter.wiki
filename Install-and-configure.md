@@ -131,6 +131,8 @@ The basic configuration file is shown bellow in Unix like version.
 }
 ```
 
+**Attention:** If you're developing the system, there's also the configuration files from the integration tests that are inside each integration test folder. They follow the same structure with some extra information or not (depending on the test).
+
 Lets describe each part of the configuration file.
 
 ```
