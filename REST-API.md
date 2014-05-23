@@ -22,6 +22,8 @@ As the domain data of a registry is an important information, the REST server sh
   - [Retrieve domains](#retrieve-domains-get)
 - [URI /scan/current](#scancurrent)
   - [Retrieve current scan](#retrieve-current-scan-get)
+- [URI /scan/{started-at}](#scanstartedat)
+  - [Retrieve scan](#retrieve-scan-get)
 - [URI /scans](#scans)
   - [Retrieve scans](#retrieve-scans-get)
 
@@ -1117,6 +1119,78 @@ Last-Modified: Mon, 17 Mar 2014 09:15:14 BRT
 Example
 ```http
 GET /scan/current HTTP/1.1
+Accept-Charset: utf-8
+Accept-Encoding: gzip
+Accept-Language: en-us
+Accept: application/vnd.shelter+json
+Authorization: shelter key01:aZy08KCVP14MYMLUy8/8adALWso=
+Content-Length: 0
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Mon, 17 Mar 2014 09:28:44 BRT
+Host: localhost:4443
+User-Agent: Go 1.1 package http
+```
+
+### Response
+
+REST server can return for this service one of the HTTP status listed bellow.
+
+| HTTP Status                 | Description |
+|-----------------------------|-------------|
+| 200 (OK)                    | Success HTTP status code |
+| 304 (Not Modified)          | When the condition of "If-Modified-Since" or "If-None-Match" HTTP headers are not satisfied |
+| 400 (Bad Request)           | Something wrong with the input data, check the message in the body for more details |
+| 403 (Forbidden)             | You are not allowed to access this server. Check the IP whitelist |
+| 404 (Not Found)             | Scan object not found in the Shelter system |
+| 412 (Precondition Failed)   | When the condition of "If-Unmodified-Since" or "If-Match" HTTP headers are not satisfied |
+| 500 (Internal Server Error) | Something went wrong in the server. If the error persists check the server log file |
+
+Example:
+```http
+HTTP/1.1 200 OK
+Accept-Charset: utf-8
+Accept-Encoding: gzip
+Accept-Language: en-US,pt-BR
+Accept: application/vnd.shelter+json
+Content-Language: en-US
+Content-Length: 228
+Content-Md5: 4VSM9ZfnuYbVQyXVQ6iEsQ==
+Content-Type: application/vnd.shelter+json; charset=utf-8
+Date: Mon, 17 Mar 2014 12:28:44 UTC
+```
+
+```json
+{
+ "status": "WAITINGEXECUTION",
+ "scheduledAt": "2014-03-18T08:00:00Z",
+ "startedAt": "0001-01-01T00:00:00Z",
+ "finishedAt": "0001-01-01T00:00:00Z",
+ "links": [
+  {
+   "types": [
+    "self"
+   ],
+   "href": "/scan/current"
+  },
+  {
+   "types": [
+    "archives"
+   ],
+   "href": "/scans"
+  }
+ ]
+}
+```
+
+# /scan/{started-at}
+
+## Retrieve scan (GET)
+
+### Request
+
+Example
+```http
+GET /scan/ HTTP/1.1
 Accept-Charset: utf-8
 Accept-Encoding: gzip
 Accept-Language: en-us
