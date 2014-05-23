@@ -975,7 +975,7 @@ For example, if I want to show the second page of the result set with 20 items p
 /domains?pagesize=20&page=2&orderby=fqdn:desc
 ```
 
-When no filter is given, the system will define default values for the pagination. In any case the system will return all the result set automatically, but you can set a page size bigger enough to return in only one page (at your own risk). This service doesn't support caching HTTP headers for now (If-Modified-Since, If-Unmodified-Since, If-Match or If-None-Match).
+When no filter is given, the system will define default values for the pagination. In any case the system will return all the result set automatically, but you can set a page size bigger enough to return in only one page (at your own risk).
 
 ### Request
 
@@ -1003,8 +1003,10 @@ REST server can return for this service one of the HTTP status listed bellow.
 | HTTP Status                 | Description |
 |-----------------------------|-------------|
 | 200 (OK)                    | Success HTTP status code |
+| 304 (Not Modified)          | When the condition of "If-Modified-Since" or "If-None-Match" HTTP headers are not satisfied |
 | 400 (Bad Request)           | Something wrong with the input data, check the message in the body for more details |
 | 403 (Forbidden)             | You are not allowed to access this server. Check the IP whitelist |
+| 412 (Precondition Failed)   | When the condition of "If-Unmodified-Since" or "If-Match" HTTP headers are not satisfied |
 | 500 (Internal Server Error) | Something went wrong in the server. If the error persists check the server log file |
 
 Example:
@@ -1019,6 +1021,8 @@ Content-Length: 1125
 Content-Md5: xtCV5dIDHUfxknUSyPBUlQ==
 Content-Type: application/vnd.shelter+json; charset=utf-8
 Date: Mon, 17 Mar 2014 12:26:44 UTC
+Etag: xtCV5dIDHUfxknUSyPBUlQ==
+Last-Modified: Mon, 17 Mar 2014 09:15:14 BRT
 ```
 
 ```json
@@ -1194,7 +1198,7 @@ For example, if I want to show the second page of the result set with 20 items p
 /scans?pagesize=20&page=2&orderby=domainswithdnssecscanned:desc
 ```
 
-When no filter is given, the system will define default values for the pagination. In any case the system will return all the result set automatically, but you can set a page size bigger enough to return in only one page (at your own risk). This service doesn't support caching HTTP headers for now (If-Modified-Since, If-Unmodified-Since, If-Match or If-None-Match).
+When no filter is given, the system will define default values for the pagination. In any case the system will return all the result set automatically, but you can set a page size bigger enough to return in only one page (at your own risk).
 
 Example:
 ```http
@@ -1220,8 +1224,10 @@ REST server can return for this service one of the HTTP status listed bellow.
 | HTTP Status                 | Description |
 |-----------------------------|-------------|
 | 200 (OK)                    | Success HTTP status code |
+| 304 (Not Modified)          | When the condition of "If-Modified-Since" or "If-None-Match" HTTP headers are not satisfied |
 | 400 (Bad Request)           | Something wrong with the input data, check the message in the body for more details |
 | 403 (Forbidden)             | You are not allowed to access this server. Check the IP whitelist |
+| 412 (Precondition Failed)   | When the condition of "If-Unmodified-Since" or "If-Match" HTTP headers are not satisfied |
 | 500 (Internal Server Error) | Something went wrong in the server. If the error persists check the server log file |
 
 Example:
@@ -1236,6 +1242,8 @@ Content-Length: 579
 Content-Md5: AWHcYTRxtziCB41Yz088Ag==
 Content-Type: application/vnd.shelter+json; charset=utf-8
 Date: Mon, 17 Mar 2014 12:28:44 UTC
+Etag: AWHcYTRxtziCB41Yz088Ag==
+Last-Modified: Mon, 17 Mar 2014 09:15:14 BRT
 ```
 
 ```json
