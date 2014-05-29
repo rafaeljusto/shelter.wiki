@@ -969,12 +969,13 @@ Retrieve the list of domains stored in the Shelter system could be a problem whe
 
 * **pagesize**: Number of items that are going to be shown in one page
 * **page**: Defines the current page that you want to show
-* **orderby**: Order by a specific field and define the direction of the sort. The format used must be ```<field1>:<direction1>@<field2>:<direction2>@...@<fieldN>:<directionN>```, where **field** can be for now **fqdn** or **lastmodified**, and the **direction** can be **asc** for ascending or **desc** for descending.
+* **orderby**: Order by a specific field and define the direction of the sort. The format used must be ```<field1>:<direction1>@<field2>:<direction2>@...@<fieldN>:<directionN>```, where **field** can be for now **fqdn** or **lastmodified**, and the **direction** can be **asc** for ascending or **desc** for descending
+* **expand**: This flag indicates that the full domain object is desired in the returned list, otherwise only some basic information is returned
 
-For example, if I want to show the second page of the result set with 20 items per page, ordering by FQDN in descending direction, it will be:
+For example, if I want to show the second page of the result set with 20 items per page, ordering by FQDN in descending direction and with the full domain object, it will be:
 
 ```
-/domains?pagesize=20&page=2&orderby=fqdn:desc
+/domains?expand&pagesize=20&page=2&orderby=fqdn:desc
 ```
 
 When no filter is given, the system will define default values for the pagination. In any case the system will return all the result set automatically, but you can set a page size bigger enough to return in only one page (at your own risk).
@@ -1264,12 +1265,13 @@ Retrieve the list of scans stored in the Shelter system could be a problem over 
 
 * **pagesize**: Number of items that are going to be shown in one page
 * **page**: Defines the current page that you want to show
-* **orderby**: Order by a specific field and define the direction of the sort. The format used must be ```<field1>:<direction1>@<field2>:<direction2>@...@<fieldN>:<directionN>```, where **field** can be for now **startedat**, **domainsscanned** or **domainswithdnssecscanned**, and the **direction** can be **asc** for ascending or **desc** for descending.
+* **orderby**: Order by a specific field and define the direction of the sort. The format used must be ```<field1>:<direction1>@<field2>:<direction2>@...@<fieldN>:<directionN>```, where **field** can be for now **startedat**, **domainsscanned** or **domainswithdnssecscanned**, and the **direction** can be **asc** for ascending or **desc** for descending
+* **expand**: This flag indicates that the full scan object is desired in the returned list, otherwise only some basic information is returned
 
-For example, if I want to show the second page of the result set with 20 items per page, ordering by the number of domains with DNSSEC in descending direction, it will be:
+For example, if I want to show the second page of the result set with 20 items per page, ordering by the number of domains with DNSSEC in descending direction and with the full scan object, it will be:
 
 ```
-/scans?pagesize=20&page=2&orderby=domainswithdnssecscanned:desc
+/scans?expand&pagesize=20&page=2&orderby=domainswithdnssecscanned:desc
 ```
 
 When no filter is given, the system will define default values for the pagination. In any case the system will return all the result set automatically, but you can set a page size bigger enough to return in only one page (at your own risk).
