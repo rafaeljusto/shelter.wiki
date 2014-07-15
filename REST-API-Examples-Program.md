@@ -152,16 +152,6 @@ func main() {
     },
     {
       prepare: func(item *Item) bool {
-        fmt.Println("Waiting the scan job to run once...")
-        time.Sleep(120 * time.Second)
-        return true
-      },
-      url:    "http://localhost:4443/scan/current",
-      method: "GET",
-      body:   "",
-    },
-    {
-      prepare: func(item *Item) bool {
         _, response := send(Item{
           url:    "http://localhost:4443/scans",
           method: "GET",

@@ -1075,74 +1075,7 @@ Last-Modified: Tue, 03 Jun 2014 14:30:44 BRT
 
 ## Retrieve current scan (GET)
 
-### Request
-
-Example
-```http
-GET /scan/current HTTP/1.1
-Accept-Charset: utf-8
-Accept-Encoding: gzip
-Accept-Language: en-us
-Accept: application/vnd.shelter+json
-Authorization: shelter key01:Exw7fhIYQrEP8vbO9RZ2lE48EPk=
-Content-Length: 0
-Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Tue, 03 Jun 2014 14:32:44 BRT
-Host: localhost:4443
-User-Agent: Go 1.1 package http
-```
-
-### Response
-
-REST server can return for this service one of the HTTP status listed bellow.
-
-| HTTP Status                 | Description |
-|-----------------------------|-------------|
-| 200 (OK)                    | Success HTTP status code |
-| 304 (Not Modified)          | When the condition of "If-Modified-Since" or "If-None-Match" HTTP headers are not satisfied |
-| 400 (Bad Request)           | Something wrong with the input data, check the message in the body for more details |
-| 403 (Forbidden)             | You are not allowed to access this server. Check the IP whitelist |
-| 404 (Not Found)             | Scan object not found in the Shelter system |
-| 412 (Precondition Failed)   | When the condition of "If-Unmodified-Since" or "If-Match" HTTP headers are not satisfied |
-| 500 (Internal Server Error) | Something went wrong in the server. If the error persists check the server log file |
-
-Example:
-```http
-HTTP/1.1 200 OK
-Accept-Charset: utf-8
-Accept-Encoding: gzip
-Accept-Language: en-US,pt-BR,es-ES
-Accept: application/vnd.shelter+json
-Content-Language: en-US
-Content-Length: 228
-Content-Md5: pL5NDw31NZmKl8ckLhU/hQ==
-Content-Type: application/vnd.shelter+json; charset=utf-8
-Date: Tue, 03 Jun 2014 17:32:44 UTC
-Etag: a4be4d0f0df535998a97c7242e153f85
-```
-
-```json
-{
- "status": "WAITINGEXECUTION",
- "scheduledAt": "2014-06-04T08:00:00Z",
- "startedAt": "0001-01-01T00:00:00Z",
- "finishedAt": "0001-01-01T00:00:00Z",
- "links": [
-  {
-   "types": [
-    "self"
-   ],
-   "href": "/scan/current"
-  },
-  {
-   "types": [
-    "archives"
-   ],
-   "href": "/scans"
-  }
- ]
-}
-```
+Deprecated. Since version 0.3 to retrieve the current scan you should use [/scans/?current](#retrieve-scans-get).
 
 # /scan/{started-at}
 
@@ -1228,6 +1161,7 @@ Retrieve the list of scans stored in the Shelter system could be a problem over 
 * **page**: Defines the current page that you want to show
 * **orderby**: Order by a specific field and define the direction of the sort. The format used must be ```<field1>:<direction1>@<field2>:<direction2>@...@<fieldN>:<directionN>```, where **field** can be for now **startedat**, **domainsscanned** or **domainswithdnssecscanned**, and the **direction** can be **asc** for ascending or **desc** for descending
 * **expand**: This flag indicates that the full scan object is desired in the returned list, otherwise only some basic information is returned
+* **current**: This flag indicates that the current scan (on execution or to be executed) should be returned
 
 For example, if I want to show the second page of the result set with 20 items per page, ordering by the number of domains with DNSSEC in descending direction and with the full scan object, it will be:
 
