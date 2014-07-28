@@ -957,6 +957,7 @@ Retrieve the list of domains stored in the Shelter system could be a problem whe
 * **page**: Defines the current page that you want to show
 * **orderby**: Order by a specific field and define the direction of the sort. The format used must be ```<field1>:<direction1>@<field2>:<direction2>@...@<fieldN>:<directionN>```, where **field** can be for now **fqdn** or **lastmodified**, and the **direction** can be **asc** for ascending or **desc** for descending
 * **expand**: This flag indicates that the full domain object is desired in the returned list, otherwise only some basic information is returned
+* **filter**: Filter domains' result by the FQDN
 
 For example, if I want to show the second page of the result set with 20 items per page, ordering by FQDN in descending direction and with the full domain object, it will be:
 
