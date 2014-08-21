@@ -115,7 +115,7 @@ The Shelter system has an error tolerance before alerting the owners about the d
 * Alert DS' error after X days that the error continue occurring
 * Alert DNSSEC's signature (RRSIG) is near expiration before X days of the expiration
 
-The e-mail templates sent to the owners are also configurable using a Go language specific template format to allow an easy way to show the necessary information, more details will be described in the configuration section [[TODO]].
+The e-mail templates sent to the owners are also configurable using a Go language specific template format to allow an easy way to show the necessary information, more details will be described in the [configuration section](https://github.com/rafaeljusto/shelter/wiki/Install-and-configure).
 
 ## Web Client
 
