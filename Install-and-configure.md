@@ -16,6 +16,12 @@ To retrieve the ports from the container just type the command bellow.
 
     sudo docker ps
 
+## Attention!
+
+If you want a really secure enviroment, compile from the source, editing before the file
+**secret/key.go** with your random bytes. This will garantee that you passwords and secrets are
+encrypted using your own symmetric key.
+
 # Configure
 
 The basic configuration file is shown bellow in Unix like version.
@@ -84,7 +90,7 @@ The basic configuration file is shown bellow in Unix like version.
 
     "acl": [ "127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16" ],
     "secrets": {
-      "key01": "abc123"
+      "key01": "ohV43/9bKlVNaXeNTqEuHQp57LCPCQ=="
     }
   },
 
