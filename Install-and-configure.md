@@ -39,7 +39,7 @@ The basic configuration file is shown bellow in Unix like version.
 
   "scan": {
     "enabled": true,
-    "time": "05:00:00 BRT",
+    "time": "05:00:00 -0300",
     "intervalHours": 24,
     "numberOfQueriers": 400,
     "domainsBufferSize": 100,
@@ -114,7 +114,7 @@ The basic configuration file is shown bellow in Unix like version.
 
   "notification": {
     "enabled": true,
-    "time": "07:00:00 BRT",
+    "time": "07:00:00 -0300",
     "intervalHours": 24,
     "nameserverErrorAlertDays": 7,
     "nameserverTimeoutAlertDays": 30,
@@ -184,7 +184,7 @@ URI used by MongoDB to connect to the database.
 Flag to enable or disable the scan module. Even if the module is disabled is a good idea to fill some information, because other modules can use it (like the VerificationIntervals for the notification module).
 
 ```
-    "time": "05:00:00 BRT",
+    "time": "05:00:00 -0300",
 ```
 
 Time of the day that you want that the scan to run (e.g. 05:00:00 BRT or 08:00:00 UTC). The scan will not occur exactly in the given time because of the scheduler architecture, it will probably have a delay of some minutes.
@@ -383,7 +383,8 @@ List of IP ranges that are allowed to connect to the REST server, all other will
 
 ### secrets
 
-Store the shared secret keys used by the clients to sign the requests.
+Store the shared secret keys used by the clients to sign the requests. The secrets are encrypted
+using the password command line tool distributed with this project.
 
 ## Web Client
 
@@ -450,10 +451,10 @@ Store all notification related variables.
 Flag to enable or disable the notification module.
 
 ```
-    "time": "07:00:00 BRT",
+    "time": "07:00:00 -0300",
 ```
 
-Time of the day that you want that the notification to run (e.g. 06:00:00 BRT or 09:00:00 UTC). The notification will not occur exactly in the given time because of the scheduler architecture, it will probably have a delay of some minutes. It is recommended to run the notification after the scan.
+Time of the day that you want that the notification to run (e.g. 07:00:00 BRT or 10:00:00 UTC). The notification will not occur exactly in the given time because of the scheduler architecture, it will probably have a delay of some minutes. It is recommended to run the notification after the scan.
 
 ```
     "intervalHours": 24,
@@ -610,4 +611,5 @@ Username used for authentication.
         "password": "password"
 ```
 
-Passowrd used for authentication.
+Password used for authentication. The password is encrypted using the password command line tool
+distributed with this project.
