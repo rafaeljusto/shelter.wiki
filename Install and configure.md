@@ -4,7 +4,7 @@
 
 This is the easy option for Linux users. The following command should be executed in a terminal and will install a MongoDB database and the Shelter system.
 
-    wget https://raw.githubusercontent.com/rafaeljusto/shelter/master/deploy/debian/install.sh | sh
+    curl -L https://raw.githubusercontent.com/rafaeljusto/shelter/master/deploy/debian/install.sh | sh
 
 You can also manually download the debian file [here](https://bintray.com/rafaeljusto/deb/shelter/_latestVersion) and install it:
 
