@@ -19,8 +19,8 @@ To use the repository Docker version, you can run the following commands (with d
 
 To retrieve the ports from the container just type the command bellow.
 
-    sudo docker ps
-    sudo docker inspect <instance-id>
+    sudo docker.io ps
+    sudo docker.io inspect <instance-id>
 
 ## Attention!
 
