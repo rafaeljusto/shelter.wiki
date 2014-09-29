@@ -83,7 +83,7 @@ The algorithm field is the same as for the DS related, you can check the possibl
 
 ### Owners
 
-The last group of the domain object is a list of pairs of e-mails and languages that will be used to to alert the domain' owner everytime that we found any configuration problem in the domain using the owner's desired language. The language must be a valid language from [IANA language subtag registry](http://www.iana.org/assignments/language-subtag-registry/language-subtag-registry). For more information of how to configure the alert messages please check the section XXXXXXX [[TODO]].
+The last group of the domain object is a list of pairs of e-mails and languages that will be used to to alert the domain' owner everytime that we found any configuration problem in the domain using the owner's desired language. The language must be a valid language from [IANA language subtag registry](http://www.iana.org/assignments/language-subtag-registry/language-subtag-registry). For more information of how to configure the alert messages please check the section [Install and Configure](https://github.com/rafaeljusto/shelter/wiki/Install-and-configure#notification).
 
 ## Response domain object
 
