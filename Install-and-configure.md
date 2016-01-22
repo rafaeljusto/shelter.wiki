@@ -36,6 +36,7 @@ The basic configuration file is shown bellow in Unix like version.
 {
   "basePath": "/usr/shelter",
   "logFilename": "var/log/shelter.log",
+  "logLevel": "normal",
   "languages": [ "en-US", "pt-BR" ],
 
   "database": {
@@ -158,6 +159,13 @@ Base path of the system, all other paths will prepend this path. This is useful 
 ```
 
 Path and name of the file that will receive all the messages from the Shelter system.
+
+```
+  "logLevel": "normal",
+```
+
+Define the verbosity in the log file. Possible values are: "normal", "info" and "debug".
+
 
 ```
   "languages": [ "en-US", "pt-BR" ],
